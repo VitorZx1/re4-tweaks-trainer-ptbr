@@ -49,7 +49,7 @@ extern std::string cfgMenuTitle; // cfgMenu.cpp
 void UI_NewEmManager(int selectedEmIndex)
 {
 	static int id = 0;
-	std::string windowTitle = "Em Manager " + std::to_string(id++);
+	std::string windowTitle = "Gerenciador de Ems " + std::to_string(id++);
 	NewWindows.push_back(new UI_EmManager(windowTitle, selectedEmIndex));
 
 	bImGuiUIFocus = true;
@@ -58,7 +58,7 @@ void UI_NewEmManager(int selectedEmIndex)
 void UI_NewGlobalsViewer()
 {
 	static int id = 0;
-	std::string windowTitle = "Globals " + std::to_string(id++);
+	std::string windowTitle = "Globais " + std::to_string(id++);
 	NewWindows.push_back(new UI_Globals(windowTitle));
 
 	bImGuiUIFocus = true;
@@ -67,7 +67,7 @@ void UI_NewGlobalsViewer()
 void UI_NewIDInspector()
 {
 	static int id = 0;
-	std::string windowTitle = "ID Inspector " + std::to_string(id++);
+	std::string windowTitle = "Inspetor de ID " + std::to_string(id++);
 	NewWindows.push_back(new UI_IDInspector(windowTitle));
 
 	bImGuiUIFocus = false;
@@ -76,7 +76,7 @@ void UI_NewIDInspector()
 void UI_NewAreaJump()
 {
 	static int id = 0;
-	std::string windowTitle = "AreaJump " + std::to_string(id++);
+	std::string windowTitle = "Salto de area " + std::to_string(id++);
 	NewWindows.push_back(new UI_AreaJump(windowTitle));
 
 	bImGuiUIFocus = true;
@@ -85,7 +85,7 @@ void UI_NewAreaJump()
 void UI_NewFilterTool()
 {
 	static int id = 0;
-	std::string windowTitle = "FilterTool " + std::to_string(id++);
+	std::string windowTitle = "Ferramenta de filtro " + std::to_string(id++);
 	NewWindows.push_back(new UI_FilterTool(windowTitle));
 
 	bImGuiUIFocus = true;

@@ -426,7 +426,7 @@ void Trainer_DrawDebugTrgHint()
 			ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoInputs |
 			ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
 
-		std::string tooltip = std::string("DebugTrg available!");
+		std::string tooltip = std::string("DebugTrg disponivel!");
 
 		ImGui::TextUnformatted(tooltip.data());
 
@@ -1633,32 +1633,32 @@ void Trainer_RenderUI(int columnCount)
 	ImVec2 btn_size = ImVec2(135 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi, 31 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 
 	// Patches
-	ImGui_TrainerTabButton("##patches", "Patches", active, inactive, TrainerTab::Patches, ICON_FA_DESKTOP, icn_color, IM_COL32_WHITE, btn_size);
+	ImGui_TrainerTabButton("##patches", "Correcoes", active, inactive, TrainerTab::Patches, ICON_FA_DESKTOP, icn_color, IM_COL32_WHITE, btn_size);
 
 	// Overrides
-	ImGui_TrainerTabButton("##overrides", "Overrides", active, inactive, TrainerTab::Overrides, ICON_FA_SWATCHBOOK, icn_color, IM_COL32_WHITE, btn_size);
+	ImGui_TrainerTabButton("##overrides", "Substituicoes", active, inactive, TrainerTab::Overrides, ICON_FA_SWATCHBOOK, icn_color, IM_COL32_WHITE, btn_size);
 
 	// Hotkeys
-	ImGui_TrainerTabButton("##hotkeys", "Hotkeys", active, inactive, TrainerTab::Hotkeys, ICON_FA_LAMBDA, icn_color, IM_COL32_WHITE, btn_size);
+	ImGui_TrainerTabButton("##hotkeys", "Atalhos", active, inactive, TrainerTab::Hotkeys, ICON_FA_LAMBDA, icn_color, IM_COL32_WHITE, btn_size);
 
 	// FlagEdit
-	ImGui_TrainerTabButton("##flagedit", "Flag Editor", active, inactive, TrainerTab::FlagEdit, ICON_FA_FLAG, icn_color, IM_COL32_WHITE, btn_size);
+	ImGui_TrainerTabButton("##flagedit", "Editor de Flags", active, inactive, TrainerTab::FlagEdit, ICON_FA_FLAG, icn_color, IM_COL32_WHITE, btn_size);
 
 	// EmMgr
-	ImGui_TrainerTabButton("##emmgr", "Em Manager", active, inactive, TrainerTab::EmMgr, ICON_FA_SNOWMAN, icn_color, IM_COL32_WHITE, btn_size);
+	ImGui_TrainerTabButton("##emmgr", "Gerenciador de Ems", active, inactive, TrainerTab::EmMgr, ICON_FA_SNOWMAN, icn_color, IM_COL32_WHITE, btn_size);
 	
 	// ESP
 	ImGui_TrainerTabButton("##esp", "ESP", active, inactive, TrainerTab::ESP, ICON_FA_EYE, icn_color, IM_COL32_WHITE, btn_size);
 
 	// DebugTools
-	ImGui_TrainerTabButton("##dbgtools", "Debug Tools", active, inactive, TrainerTab::DebugTools, ICON_FA_VIRUS, icn_color, IM_COL32_WHITE, btn_size);
+	ImGui_TrainerTabButton("##dbgtools", "Ferramentas Debug", active, inactive, TrainerTab::DebugTools, ICON_FA_VIRUS, icn_color, IM_COL32_WHITE, btn_size);
 
 	// ItemAdder
 	ImVec2 btn_size_itmadder = ImVec2(170 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi, 31 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-	ImGui_TrainerTabButton("##itemmgr", "Inventory Manager", active, inactive, TrainerTab::ItemMgr, ICON_FA_SUITCASE, icn_color, IM_COL32_WHITE, btn_size_itmadder);
+	ImGui_TrainerTabButton("##itemmgr", "Gerenciador de inventario", active, inactive, TrainerTab::ItemMgr, ICON_FA_SUITCASE, icn_color, IM_COL32_WHITE, btn_size_itmadder);
 
 	// Globals
-	if (ImGui_TrainerTabButton("##globals", "Globals", active, inactive, TrainerTab::NumTabs, ICON_FA_GLOBE, icn_color, IM_COL32_WHITE, btn_size, false))
+	if (ImGui_TrainerTabButton("##globals", "Globais", active, inactive, TrainerTab::NumTabs, ICON_FA_GLOBE, icn_color, IM_COL32_WHITE, btn_size, false))
 	{
 		UI_NewGlobalsViewer();
 	}
@@ -1690,7 +1690,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Spacing();
 
-				if (ImGui::Button("Move Ashley to player"))
+				if (ImGui::Button("Mover Ashley ate o jogador"))
 					MoveAshleyToPlayer();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
@@ -1708,7 +1708,7 @@ void Trainer_RenderUI(int columnCount)
 					Plr_maxHP = GlobalPtr()->playerHpMax_4FB6;
 					Ash_maxHP = GlobalPtr()->subHpMax_4FBA;
 
-					ImGui::SliderInt("Player max HP", &Plr_maxHP, 1, 2400);
+					ImGui::SliderInt("HP maximo do jogador", &Plr_maxHP, 1, 2400);
 					if (ImGui::IsItemEdited())
 					{
 						GlobalPtr()->playerHpMax_4FB6 = Plr_maxHP;
@@ -1717,7 +1717,7 @@ void Trainer_RenderUI(int columnCount)
 
 					ImGui::Spacing();
 
-					ImGui::SliderInt("Ashley max HP", &Ash_maxHP, 1, 1200);
+					ImGui::SliderInt("HP maximo da Ashley", &Ash_maxHP, 1, 1200);
 					if (ImGui::IsItemEdited())
 					{
 						GlobalPtr()->subHpMax_4FBA = Ash_maxHP;
@@ -1727,7 +1727,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				if (ImGui::Button("Save game"))
+				if (ImGui::Button("Salvar jogo"))
 				{
 					bCfgMenuOpen = false;
 					
@@ -1736,7 +1736,7 @@ void Trainer_RenderUI(int columnCount)
 					Game_ScheduleInMainThread([]() {bio4::CardSave(0, 1); });
 				}
 
-				if (ImGui::Button("Open Merchant"))
+				if (ImGui::Button("Abrir mercador"))
 				{
 					bCfgMenuOpen = false;
 					
@@ -1749,7 +1749,7 @@ void Trainer_RenderUI(int columnCount)
 				}
 
 				// Easy way to let users jump to the EXTRA flags, since it might not be obvious they need to use flag editor for these
-				if (ImGui::Button("Edit unlockables"))
+				if (ImGui::Button("Editar desbloqueaveis"))
 				{
 					flagsFilter.Clear();
 					flagCategory = int(CategoryInfoIdx::EXTRA);
@@ -1758,11 +1758,11 @@ void Trainer_RenderUI(int columnCount)
 			}
 
 			// Invincibility
-			if ((OptionsFilter.PassFilter("Invincibility") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Invencibilidade") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 				bool invincibility = FlagIsSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_NO_DEATH2));
-				if (ImGui::Checkbox("Invincibility", &invincibility))
+				if (ImGui::Checkbox("Invencibilidade", &invincibility))
 				{
 					FlagSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_NO_DEATH2), invincibility);
 
@@ -1779,55 +1779,55 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Prevents taking damage/hits & automatically skips grabs.");
+				ImGui::TextWrapped("Impede dano/golpes e pula agarramentos automaticamente.");
 			}
 
 			// Weak Enemies
-			if ((OptionsFilter.PassFilter("Weak Enemies") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Inimigos fracos") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
 				bool weakEnemies = FlagIsSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_EM_WEAK));
-				if (ImGui::Checkbox("Weak Enemies", &weakEnemies))
+				if (ImGui::Checkbox("Inimigos fracos", &weakEnemies))
 					FlagSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_EM_WEAK), weakEnemies);
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Makes most enemies die in 1 hit.");
+				ImGui::TextWrapped("Faz a maioria dos inimigos morrer com 1 golpe.");
 			}
 
 			// Notarget
-			if ((OptionsFilter.PassFilter("Disable Enemy Targeting") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Desativar alvo dos inimigos") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
 				bool noTarget = FlagIsSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_EM_NO_ATK));
-				if (ImGui::Checkbox("Disable Enemy Targeting", &noTarget))
+				if (ImGui::Checkbox("Desativar alvo dos inimigos", &noTarget))
 					FlagSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_EM_NO_ATK), noTarget);
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Prevents enemies from targeting player character, unless player attacks them. (only for enemies using Em10 right now)");
+				ImGui::TextWrapped("Impede inimigos de mirar no personagem, exceto quando o jogador os ataca. (por enquanto, apenas inimigos que usam Em10)");
 			}
 
 			// Inf Ammo
-			if ((OptionsFilter.PassFilter("Infinite Ammo") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Municao infinita") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
 				bool infAmmo = FlagIsSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_INF_BULLET));
-				if (ImGui::Checkbox("Infinite Ammo", &infAmmo))
+				if (ImGui::Checkbox("Municao infinita", &infAmmo))
 					FlagSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_INF_BULLET), infAmmo);
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Prevents game from removing bullets after firing.");
+				ImGui::TextWrapped("Impede o jogo de remover balas apos disparar.");
 			}
 
 			// Numpad Movement
@@ -1836,34 +1836,34 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ColumnSwitch();
 
 				bool DisablePlayerCollision = FlagIsSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_PL_NOHIT));
-				if (ImGui::Checkbox("Disable Player Collision", &DisablePlayerCollision))
+				if (ImGui::Checkbox("Desativar colisao do jogador", &DisablePlayerCollision))
 					FlagSet(GlobalPtr()->flags_DEBUG_0_60, uint32_t(Flags_DEBUG::DBG_PL_NOHIT), DisablePlayerCollision);
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Disables collision (no-clip).");
+				ImGui::TextWrapped("Desativa colisao (no-clip).");
 
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!DisablePlayerCollision);
-				if (ImGui::Checkbox("Numpad Movement", &re4t::cfg->bTrainerUseNumpadMovement))
+				if (ImGui::Checkbox("Movimento pelo teclado numerico", &re4t::cfg->bTrainerUseNumpadMovement))
 					re4t::cfg->HasUnsavedChanges = true;
-				ImGui::TextWrapped("Allows noclip movement via numpad.");
+				ImGui::TextWrapped("Permite movimento no-clip pelo teclado numerico.");
 
 				ImGui::Spacing();
 
-				if (ImGui::Checkbox("Use Mouse Wheel", &re4t::cfg->bTrainerUseMouseWheelUpDown))
+				if (ImGui::Checkbox("Usar roda do mouse", &re4t::cfg->bTrainerUseMouseWheelUpDown))
 					re4t::cfg->HasUnsavedChanges = true;
-				ImGui::TextWrapped("Allows using the mouse wheel to go up and down.");
+				ImGui::TextWrapped("Permite usar a roda do mouse para subir e descer.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				if (ImGui::SliderFloat("Speed##numpmov", &re4t::cfg->fTrainerNumMoveSpeed, 0.0f, 10.0f, "%.2f"))
+				if (ImGui::SliderFloat("Velocidade##numpmov", &re4t::cfg->fTrainerNumMoveSpeed, 0.0f, 10.0f, "%.2f"))
 					re4t::cfg->HasUnsavedChanges = true;
 
-				if (ImGui::Button("Reset##numpmov"))
+				if (ImGui::Button("Redefinir##numpmov"))
 				{
 					re4t::cfg->fTrainerNumMoveSpeed = 1.0f;
 					re4t::cfg->HasUnsavedChanges = true;
@@ -1876,7 +1876,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Enable Free Camera", &re4t::cfg->bTrainerEnableFreeCam))
+				if (ImGui::Checkbox("Ativar camera livre", &re4t::cfg->bTrainerEnableFreeCam))
 				{
 					PauseGame(false);
 					re4t::cfg->HasUnsavedChanges = true;
@@ -1886,32 +1886,32 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Allows flying around with the camera. Controller and Keybard/Mouse are supported.");
+				ImGui::TextWrapped("Permite voar pelo mapa com a camera. Controle e teclado/mouse sao suportados.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped("Controls:");
+				ImGui::TextWrapped("Controles:");
 
 				ImGui::Spacing();
-				ImGui::TextWrapped("Keyboard/Mouse:");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Movement keys (WASD): Move forwards/backwards/sideways");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Mouse movement: Rotate camera");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Mouse wheel: Move up/down");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Run key: Speedup movement");
+				ImGui::TextWrapped("Teclado/Mouse:");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Teclas de movimento (WASD): mover para frente/tras/lados");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Movimento do mouse: girar camera");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Roda do mouse: subir/descer");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Tecla de correr: acelerar movimento");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped("Controller:");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Left analog stick: Move forwards/backwards/sideways");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Right analog stick: Rotate camera");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("\"Aim Weapon\" and \"Aim Knife\" keys: Move up/down");
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Run key: Speedup movement");
+				ImGui::TextWrapped("Controle:");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Analogico esquerdo: mover para frente/tras/lados");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Analogico direito: girar camera");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Teclas \"Mirar arma\" e \"Mirar faca\": subir/descer");
+				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Tecla de correr: acelerar movimento");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnableFreeCam);
-				if (ImGui::SliderFloat("Speed##freecam", &re4t::cfg->fTrainerFreeCamSpeed, 0.0f, 10.0f, "%.2f"))
+				if (ImGui::SliderFloat("Velocidade##freecam", &re4t::cfg->fTrainerFreeCamSpeed, 0.0f, 10.0f, "%.2f"))
 					re4t::cfg->HasUnsavedChanges = true;
 
-				if (ImGui::Button("Reset##fcspdoverrid"))
+				if (ImGui::Button("Redefinir##fcspdoverrid"))
 				{
 					re4t::cfg->fTrainerFreeCamSpeed = 1.0f;
 					re4t::cfg->HasUnsavedChanges = true;
@@ -1919,12 +1919,12 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				if (ImGui::Button("Teleport player to camera##freecam"))
+				if (ImGui::Button("Teleportar jogador para a camera##freecam"))
 					bRequestedPlayerTPtoCam = true;
 
 				ImGui::SameLine();
 
-				if (ImGui::Button("Teleport Ashley to camera##freecam"))
+				if (ImGui::Button("Teleportar Ashley para a camera##freecam"))
 					bRequestedAshleyTPtoCam = true;
 
 				ImGui::EndDisabled();
@@ -1935,45 +1935,45 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Disable enemy spawn", &re4t::cfg->bTrainerDisableEnemySpawn))
+				if (ImGui::Checkbox("Desativar spawn de inimigos", &re4t::cfg->bTrainerDisableEnemySpawn))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Make it so enemies don't spawn.");
-				ImGui::TextWrapped("May cause crashes during events/cutscenes that expect enemies to be present! Use with caution!");
+				ImGui::TextWrapped("Faz com que inimigos nao aparecam.");
+				ImGui::TextWrapped("Pode causar crashes em eventos/cutscenes que esperam inimigos presentes. Use com cuidado!");
 			}
 
 			// Dead bodies never disappear
-			if ((OptionsFilter.PassFilter("Dead bodies never disappear") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Corpos nunca desaparecem") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Dead bodies never disappear", &re4t::cfg->bTrainerDeadBodiesNeverDisappear))
+				if (ImGui::Checkbox("Corpos nunca desaparecem", &re4t::cfg->bTrainerDeadBodiesNeverDisappear))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Make it so enemies never disappear/despawn when killed.");
+				ImGui::TextWrapped("Faz com que inimigos mortos nunca desaparecam.");
 			}
 
 			// AllowEnterDoorsWithoutAsh
-			if ((OptionsFilter.PassFilter("Allow entering doors without Ashley") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Permitir entrar em portas sem Ashley") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Allow entering doors without Ashley", &re4t::cfg->bTrainerAllowEnterDoorsWithoutAsh))
+				if (ImGui::Checkbox("Permitir entrar em portas sem Ashley", &re4t::cfg->bTrainerAllowEnterDoorsWithoutAsh))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Allows the player to go through doors even if Ashley is far away.");
+				ImGui::TextWrapped("Permite passar por portas mesmo se Ashley estiver longe.");
 			}
 
 			// EnableDebugTrg
@@ -1981,20 +1981,20 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Enable DebugTrg function", &re4t::cfg->bTrainerEnableDebugTrg))
+				if (ImGui::Checkbox("Ativar funcao DebugTrg", &re4t::cfg->bTrainerEnableDebugTrg))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Reimplements the games DebugTrg function, usually allowing certain sections of rooms/events to be skipped.");
-				ImGui::TextWrapped("Can be triggered by pressing LB + X + B together on controller, a hotkey can also be bound in the hotkeys page.");
+				ImGui::TextWrapped("Reimplementa a funcao DebugTrg do jogo, normalmente permitindo pular certas secoes de salas/eventos.");
+				ImGui::TextWrapped("Pode ser acionado pressionando LB + X + B juntos no controle; tambem da para configurar uma tecla na aba Atalhos.");
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnableDebugTrg);
-				if (ImGui::Checkbox("Show DebugTrg hint on screen", &re4t::cfg->bTrainerShowDebugTrgHintText))
+				if (ImGui::Checkbox("Mostrar dica DebugTrg na tela", &re4t::cfg->bTrainerShowDebugTrgHintText))
 					re4t::cfg->HasUnsavedChanges = true;
-				ImGui::TextWrapped("Will display \"DebugTrg available!\" text on top-left whenever DebugTrg is being actively checked by the game.");
+				ImGui::TextWrapped("Mostra o texto \"DebugTrg disponivel!\" no canto superior esquerdo quando o jogo estiver verificando DebugTrg.");
 				ImGui::EndDisabled();
 			}
 
@@ -2010,17 +2010,17 @@ void Trainer_RenderUI(int columnCount)
 			ImGui_ColumnInit();
 
 			// OverrideCostumes
-			if ((OptionsFilter.PassFilter("OverrideCostumes") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Substituir trajes") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
-				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("OverrideCostumes", &re4t::cfg->bOverrideCostumes);
+				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Substituir trajes", &re4t::cfg->bOverrideCostumes);
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped("Allows overriding the costumes, making it possible to combine Normal/Special 1/Special 2 costumes.");
-				ImGui::TextWrapped("May cause weird visuals in cutscenes.");
+				ImGui::TextWrapped("Permite substituir trajes e combinar Normal/Especial 1/Especial 2.");
+				ImGui::TextWrapped("Pode causar visuais estranhos em cutscenes.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -2067,11 +2067,11 @@ void Trainer_RenderUI(int columnCount)
 			}
 
 			// OverrideDifficulty
-			if ((OptionsFilter.PassFilter("OverrideDifficulty") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+			if ((OptionsFilter.PassFilter("Substituir dificuldade") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
 			{
 				ImGui_ColumnSwitch();
 
-				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("OverrideDifficulty", &re4t::cfg->bOverrideDifficulty);
+				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Substituir dificuldade", &re4t::cfg->bOverrideDifficulty);
 
 				ImGui_ItemSeparator();
 
@@ -2082,7 +2082,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::BeginDisabled(!re4t::cfg->bOverrideDifficulty);
 				ImGui::PushItemWidth(150 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-				if (ImGui::BeginCombo("Difficulty", sGameDifficultyNames[int(re4t::cfg->NewDifficulty)]))
+				if (ImGui::BeginCombo("Dificuldade", sGameDifficultyNames[int(re4t::cfg->NewDifficulty)]))
 				{
 					for (int i = 0; i < IM_ARRAYSIZE(sGameDifficultyNames); i++)
 					{
@@ -2104,23 +2104,23 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Enable Player Speed Override", &re4t::cfg->bTrainerPlayerSpeedOverride))
+				if (ImGui::Checkbox("Ativar substituicao da velocidade do jogador", &re4t::cfg->bTrainerPlayerSpeedOverride))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Allows overriding player speed value.");
-				ImGui::TextWrapped("Ctrl+Click to input a custom value.");
+				ImGui::TextWrapped("Permite substituir o valor de velocidade do jogador.");
+				ImGui::TextWrapped("Ctrl+Clique para inserir um valor personalizado.");
 
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerPlayerSpeedOverride);
-				if (ImGui::SliderFloat("Speed", &re4t::cfg->fTrainerPlayerSpeedOverride, 0.0f, 50.0f, "%.2f"))
+				if (ImGui::SliderFloat("Velocidade", &re4t::cfg->fTrainerPlayerSpeedOverride, 0.0f, 50.0f, "%.2f"))
 					re4t::cfg->HasUnsavedChanges = true;
 
-				if (ImGui::Button("Reset##spdoverrid"))
+				if (ImGui::Button("Redefinir##spdoverrid"))
 				{
 					re4t::cfg->fTrainerPlayerSpeedOverride = 1.0f;
 					re4t::cfg->HasUnsavedChanges = true;
@@ -2133,14 +2133,14 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::Checkbox("Enable Dynamic Difficulty Level Override", &re4t::cfg->bTrainerOverrideDynamicDifficulty);
+				ImGui::Checkbox("Ativar substituicao da dificuldade dinamica", &re4t::cfg->bTrainerOverrideDynamicDifficulty);
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Allows overriding the game's \"dynamic\" difficulty level.");
-				ImGui::TextWrapped("(Affects enemy health, damage, speed, and aggression)");
+				ImGui::TextWrapped("Permite substituir a dificuldade \"dinamica\" do jogo.");
+				ImGui::TextWrapped("(Afeta vida, dano, velocidade e agressividade dos inimigos)");
 
 				ImGui::Spacing();
 				re4t::cfg->iTrainerDynamicDifficultyLevel = GlobalPtr()->dynamicDifficultyLevel_4F98;
@@ -2161,15 +2161,15 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ColumnSwitch();
 
 				ImGui::Spacing();
-				ImGui::TextWrapped("Override Ashley's Presence");
+				ImGui::TextWrapped("Substituir presenca da Ashley");
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::RadioButton("Area Default", &AshleyStateOverride, AshleyState::Default);
-				ImGui::RadioButton("Present", &AshleyStateOverride, AshleyState::Present);
-				ImGui::RadioButton("Not present", &AshleyStateOverride, AshleyState::NotPresent);
+				ImGui::RadioButton("Padrao da area", &AshleyStateOverride, AshleyState::Default);
+				ImGui::RadioButton("Presente", &AshleyStateOverride, AshleyState::Present);
+				ImGui::RadioButton("Nao presente", &AshleyStateOverride, AshleyState::NotPresent);
 			}
 
 			// Enemy HP multiplier
@@ -2177,26 +2177,26 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Enemy HP Multiplier", &re4t::cfg->bTrainerEnemyHPMultiplier))
+				if (ImGui::Checkbox("Multiplicador de HP dos inimigos", &re4t::cfg->bTrainerEnemyHPMultiplier))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Allows overriding the HP of enemies.");
+				ImGui::TextWrapped("Permite substituir o HP dos inimigos.");
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnemyHPMultiplier || re4t::cfg->bTrainerRandomHPMultiplier);
 
-				ImGui::TextWrapped("The new HP will be whatever their original HP was, multiplied by the value set here.");
-				ImGui::TextWrapped("Ctrl+Click to input a custom value.");
+				ImGui::TextWrapped("O novo HP sera o HP original multiplicado pelo valor definido aqui.");
+				ImGui::TextWrapped("Ctrl+Clique para inserir um valor personalizado.");
 
 				ImGui::Spacing();
 
-				if (ImGui::SliderFloat("HP Multiplier", &re4t::cfg->fTrainerEnemyHPMultiplier, 0.1f, 15.0f, "%.2f"))
+				if (ImGui::SliderFloat("Multiplicador de HP", &re4t::cfg->fTrainerEnemyHPMultiplier, 0.1f, 15.0f, "%.2f"))
 					re4t::cfg->HasUnsavedChanges = true;
 
-				if (ImGui::Button("Reset##hpmulti"))
+				if (ImGui::Button("Redefinir##hpmulti"))
 				{
 					re4t::cfg->fTrainerEnemyHPMultiplier = 1.0f;
 					re4t::cfg->HasUnsavedChanges = true;
@@ -2206,16 +2206,16 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnemyHPMultiplier);
-				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Use random HP multiplier", &re4t::cfg->bTrainerRandomHPMultiplier);
+				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Usar multiplicador de HP aleatorio", &re4t::cfg->bTrainerRandomHPMultiplier);
 				ImGui::EndDisabled();
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnemyHPMultiplier || !re4t::cfg->bTrainerRandomHPMultiplier);
-				ImGui::TextWrapped("Randomly pick the HP multiplier of each enemy.");
-				ImGui::TextWrapped("You can also set the minimum and maximum values that can be generated.");
-				ImGui::TextWrapped("Ctrl+Click to input a custom value.");
+				ImGui::TextWrapped("Escolhe aleatoriamente o multiplicador de HP de cada inimigo.");
+				ImGui::TextWrapped("Voce tambem pode definir os valores minimo e maximo gerados.");
+				ImGui::TextWrapped("Ctrl+Clique para inserir um valor personalizado.");
 
 				ImGui::Spacing();
 
-				if (ImGui::SliderFloat("Random Min", &re4t::cfg->fTrainerRandomHPMultiMin, 0.1f, 15.0f, "%.2f"))
+				if (ImGui::SliderFloat("Min. aleatorio", &re4t::cfg->fTrainerRandomHPMultiMin, 0.1f, 15.0f, "%.2f"))
 				{
 					if (re4t::cfg->fTrainerRandomHPMultiMin > re4t::cfg->fTrainerRandomHPMultiMax)
 						re4t::cfg->fTrainerRandomHPMultiMin = re4t::cfg->fTrainerRandomHPMultiMax;
@@ -2223,7 +2223,7 @@ void Trainer_RenderUI(int columnCount)
 					re4t::cfg->HasUnsavedChanges = true;
 				}
 
-				if (ImGui::SliderFloat("Random Max", &re4t::cfg->fTrainerRandomHPMultiMax, 0.1f, 15.0f, "%.2f"))
+				if (ImGui::SliderFloat("Max. aleatorio", &re4t::cfg->fTrainerRandomHPMultiMax, 0.1f, 15.0f, "%.2f"))
 				{
 					if (re4t::cfg->fTrainerRandomHPMultiMax < re4t::cfg->fTrainerRandomHPMultiMin)
 						re4t::cfg->fTrainerRandomHPMultiMax = re4t::cfg->fTrainerRandomHPMultiMin;
@@ -2249,9 +2249,9 @@ void Trainer_RenderUI(int columnCount)
 
 			//ImGui_BeginBackground();
 			ImGui::BeginGroup();
-			ImGui::TextWrapped("Key combinations for trainer-related toggles.");
-			ImGui::TextWrapped("Most keys can be combined (requiring multiple to be pressed at the same time). To combine, hold one key and press another at the same time.");
-			ImGui::TextWrapped("(Press \"Save\" for changes to take effect.)");
+			ImGui::TextWrapped("Combinacoes de teclas para opcoes do trainer.");
+			ImGui::TextWrapped("A maioria das teclas pode ser combinada. Para combinar, segure uma tecla e pressione outra ao mesmo tempo.");
+			ImGui::TextWrapped("(Pressione \"Salvar\" para aplicar as alteracoes.)");
 			ImGui::EndGroup();
 			//ImGui_EndBackground();
 
@@ -2269,7 +2269,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("Key combination to set mouse focus on trainer related UIs (EmManager/Globals)");
+				ImGui::TextWrapped("Combinacao de teclas para focar o mouse nas UIs do trainer (Gerenciador de Ems/Globais)");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(1);
@@ -2282,7 +2282,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped("Focus/unfocus trainer UIs");
+				ImGui::TextWrapped("Focar/desfocar UIs do trainer");
 			}
 
 			// No-clip
@@ -2290,7 +2290,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("Key combination to toggle the \"Disable Player Collision\" / no-clip patch.");
+				ImGui::TextWrapped("Combinacao de teclas para alternar a correcao \"Desativar colisao do jogador\" / no-clip.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(2);
@@ -2303,7 +2303,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped("Toggle no-clip");
+				ImGui::TextWrapped("Alternar no-clip");
 			}
 
 			// Free cam
@@ -2311,7 +2311,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("Key combination to toggle the \"Free Camera\" patch.");
+				ImGui::TextWrapped("Combinacao de teclas para alternar a camera livre.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(3);
@@ -2324,7 +2324,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped("Toggle free cam");
+				ImGui::TextWrapped("Alternar camera livre");
 			}
 
 			// Speed override
@@ -2332,8 +2332,8 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("Key combination to toggle the \"Player Speed Override\" patch.");
-				ImGui::TextWrapped("(set your player speed override value in the Patches section first)");
+				ImGui::TextWrapped("Combinacao de teclas para alternar a velocidade personalizada do jogador.");
+				ImGui::TextWrapped("(defina o valor da velocidade personalizada primeiro na aba Correcoes)");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(4);
@@ -2346,7 +2346,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped("Toggle speed override");
+				ImGui::TextWrapped("Alternar velocidade personalizada");
 			}
 
 			// Weapon Hotkeys
@@ -2354,15 +2354,15 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Enable Weapon Hotkeys", &re4t::cfg->bWeaponHotkeysEnable))
+				if (ImGui::Checkbox("Ativar atalhos de armas", &re4t::cfg->bWeaponHotkeysEnable))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Allows switching weapons via hotkeys rather than needing to use inventory.");
-				ImGui::TextWrapped("By default hotkeys will cycle between weapons of different types, they can also be assigned to a weapon directly by highlighting the weapon in inventory and pressing the hotkey on it.");
+				ImGui::TextWrapped("Permite trocar armas por atalhos sem precisar abrir o inventario.");
+				ImGui::TextWrapped("Por padrao, os atalhos alternam entre armas de tipos diferentes. Tambem podem ser atribuidos diretamente a uma arma destacando-a no inventario e pressionando o atalho.");
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!re4t::cfg->bWeaponHotkeysEnable);
@@ -2378,7 +2378,7 @@ void Trainer_RenderUI(int columnCount)
 					ImGui::PopID();
 
 					ImGui::SameLine();
-					std::string text = "Weapon Slot " + std::to_string(i + 1);
+					std::string text = "Espaco de arma " + std::to_string(i + 1);
 					ImGui::TextWrapped(text.c_str());
 				}
 
@@ -2391,12 +2391,12 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::PopID();
 
 				ImGui::SameLine();
-				ImGui::TextWrapped("Last used weapon");
+				ImGui::TextWrapped("Ultima arma usada");
 
-				ImGui::Text("Assigned hotkey weapon IDs: %d %d %d %d %d",
+				ImGui::Text("IDs de armas atribuidos aos atalhos: %d %d %d %d %d",
 					re4t::cfg->iWeaponHotkeyWepIds[0], re4t::cfg->iWeaponHotkeyWepIds[1], re4t::cfg->iWeaponHotkeyWepIds[2], re4t::cfg->iWeaponHotkeyWepIds[3], re4t::cfg->iWeaponHotkeyWepIds[4]);
 
-				if (ImGui::Button("Reset assignments (use weapon cycling)"))
+				if (ImGui::Button("Redefinir atribuicoes (usar ciclo de armas)"))
 				{
 					re4t::cfg->iWeaponHotkeyWepIds[0] = re4t::cfg->iWeaponHotkeyWepIds[1] = re4t::cfg->iWeaponHotkeyWepIds[2] = re4t::cfg->iWeaponHotkeyWepIds[3] = re4t::cfg->iWeaponHotkeyWepIds[4] = 0;
 					re4t::cfg->HasUnsavedChanges = true;
@@ -2410,7 +2410,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("Key combination to move Ashley to the player's position.");
+				ImGui::TextWrapped("Combinacao de teclas para mover Ashley para a posicao do jogador.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(5);
@@ -2423,7 +2423,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped("Move Ashley to Player");
+				ImGui::TextWrapped("Mover Ashley ate o jogador");
 			}
 
 			// DebugTrg trigger
@@ -2431,7 +2431,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("DebugTrg combination, requires EnableDebugTrg to be enabled.");
+				ImGui::TextWrapped("Combinacao DebugTrg; requer EnableDebugTrg ativado.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(5);
@@ -2505,7 +2505,7 @@ void Trainer_RenderUI(int columnCount)
 			ImGui::TableNextColumn();
 
 			ImGui::PushItemWidth(120.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-			if (ImGui::BeginCombo("Category", flagCategoryInfo[flagCategory].categoryName))
+			if (ImGui::BeginCombo("Categoria", flagCategoryInfo[flagCategory].categoryName))
 			{
 				for (size_t i = 0; i < flagCategoryInfo.size(); i++)
 				{
@@ -2521,13 +2521,13 @@ void Trainer_RenderUI(int columnCount)
 			curFlagCategoryIsExtra = curFlagCategory->values == SystemSavePtr()->flags_EXTRA_4;
 
 			ImGui::SameLine();
-			ImGui::Checkbox("Functional only", &filter_descriptions_only);
+			ImGui::Checkbox("Somente funcionais", &filter_descriptions_only);
 			if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
 				ImGui::SetTooltip("Only display flags that are known to have an effect.\n(note that some working flags may be missing!)");
 
 			// Search bar
 			ImGui::PushID("#flagsfilter");
-			static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Search");
+			static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Buscar");
 			flagsFilter.Draw2(searchLabel.c_str(), 220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 			ImGui::PopID();
 
@@ -2537,14 +2537,14 @@ void Trainer_RenderUI(int columnCount)
 
 			ImGui::TableNextColumn();
 
-			ImGui::Text("Columns: %i", columns);
+			ImGui::Text("Colunas: %i", columns);
 
-			if (ImGui::Button("Remove column"))
+			if (ImGui::Button("Remover coluna"))
 				columns--;
 
 			ImGui::SameLine();
 
-			if (ImGui::Button("Add column"))
+			if (ImGui::Button("Adicionar coluna"))
 				columns++;
 
 			columns = std::clamp(columns, 1, 6);
@@ -2652,7 +2652,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Show ESP", &re4t::cfg->bShowESP))
+				if (ImGui::Checkbox("Mostrar ESP", &re4t::cfg->bShowESP))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
@@ -2661,40 +2661,40 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Displays information on Ems");
+				ImGui::TextWrapped("Exibe informacoes sobre Ems");
 				ImGui::Spacing();
 
-				ImGui::Checkbox("Show info on top of Ems", &re4t::cfg->bEspShowInfoOnTop);
-				ImGui::Checkbox("Only show enemies", &re4t::cfg->bEspOnlyShowEnemies);
-				ImGui::Checkbox("Only show alive", &re4t::cfg->bEspOnlyShowAlive);
-				ImGui::Checkbox("Only show valid Ems", &re4t::cfg->bEspOnlyShowValidEms);
-				ImGui::Checkbox("Only show ESL-spawned##esp", &re4t::cfg->bEspOnlyShowESLSpawned);
-				ImGui::Checkbox("Draw Lines", &re4t::cfg->bEspDrawLines);
-				ImGui::Checkbox("Draw Debug Info", &re4t::cfg->bEspDrawDebugInfo);
+				ImGui::Checkbox("Mostrar info sobre os Ems", &re4t::cfg->bEspShowInfoOnTop);
+				ImGui::Checkbox("Mostrar apenas inimigos", &re4t::cfg->bEspOnlyShowEnemies);
+				ImGui::Checkbox("Mostrar apenas vivos", &re4t::cfg->bEspOnlyShowAlive);
+				ImGui::Checkbox("Mostrar apenas Ems validos", &re4t::cfg->bEspOnlyShowValidEms);
+				ImGui::Checkbox("Mostrar apenas gerados por ESL##esp", &re4t::cfg->bEspOnlyShowESLSpawned);
+				ImGui::Checkbox("Desenhar linhas", &re4t::cfg->bEspDrawLines);
+				ImGui::Checkbox("Desenhar info debug", &re4t::cfg->bEspDrawDebugInfo);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Name display mode:");
-				ImGui::RadioButton("Don't show##nameesp", &re4t::cfg->iEspEmNameMode, 0); ImGui::SameLine();
+				ImGui::TextWrapped("Modo de exibicao do nome:");
+				ImGui::RadioButton("Nao mostrar##nameesp", &re4t::cfg->iEspEmNameMode, 0); ImGui::SameLine();
 				ImGui::RadioButton("Normal##esp", &re4t::cfg->iEspEmNameMode, 1); ImGui::SameLine();
-				ImGui::RadioButton("Simplified##esp", &re4t::cfg->iEspEmNameMode, 2);
+				ImGui::RadioButton("Simplificado##esp", &re4t::cfg->iEspEmNameMode, 2);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("HP display mode:");
-				ImGui::RadioButton("Don't show##hpesp", &re4t::cfg->iEspEmHPMode, 0); ImGui::SameLine();
-				ImGui::RadioButton("Bar##esp", &re4t::cfg->iEspEmHPMode, 1); ImGui::SameLine();
-				ImGui::RadioButton("Text##esp", &re4t::cfg->iEspEmHPMode, 2);
+				ImGui::TextWrapped("Modo de exibicao do HP:");
+				ImGui::RadioButton("Nao mostrar##hpesp", &re4t::cfg->iEspEmHPMode, 0); ImGui::SameLine();
+				ImGui::RadioButton("Barra##esp", &re4t::cfg->iEspEmHPMode, 1); ImGui::SameLine();
+				ImGui::RadioButton("Texto##esp", &re4t::cfg->iEspEmHPMode, 2);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Max distance of Ems").x - 10);
-				ImGui::SliderFloat("Max distance of Ems##esp", &re4t::cfg->fEspMaxEmDistance, 0.0f, 200000.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
+				ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Distancia max. dos Ems").x - 10);
+				ImGui::SliderFloat("Distancia max. dos Ems##esp", &re4t::cfg->fEspMaxEmDistance, 0.0f, 200000.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::Checkbox("Only show closest Ems", &re4t::cfg->bEspOnlyShowClosestEms);
+				ImGui::Checkbox("Mostrar apenas Ems mais proximos", &re4t::cfg->bEspOnlyShowClosestEms);
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!re4t::cfg->bEspOnlyShowClosestEms);
-				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Max amount of Ems").x - 10);
-				ImGui::InputInt("Max amount of Ems##esp", &re4t::cfg->iEspClosestEmsAmount);
+				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Qtd. max. de Ems").x - 10);
+				ImGui::InputInt("Qtd. max. de Ems##esp", &re4t::cfg->iEspClosestEmsAmount);
 				ImGui::EndDisabled();
 
 				ImGui::EndDisabled();
@@ -2704,7 +2704,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				if (ImGui::Checkbox("Show side info", &re4t::cfg->bShowSideInfo))
+				if (ImGui::Checkbox("Mostrar info lateral", &re4t::cfg->bShowSideInfo))
 					re4t::cfg->HasUnsavedChanges = true;
 
 				ImGui_ItemSeparator();
@@ -2713,33 +2713,33 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("Displays information on the left side of the screen.");
+				ImGui::TextWrapped("Exibe informacoes no lado esquerdo da tela.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::Checkbox("Show Em count", &re4t::cfg->bSideShowEmCount);
+				ImGui::Checkbox("Mostrar contagem de Ems", &re4t::cfg->bSideShowEmCount);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::Checkbox("Show Em list", &re4t::cfg->bSideShowEmList);
-				ImGui::TextWrapped("Ems are listed from bottom to top, with the top one being the closes to the player, and the bottom one being the farthest.");
+				ImGui::Checkbox("Mostrar lista de Ems", &re4t::cfg->bSideShowEmList);
+				ImGui::TextWrapped("Ems sao listados de baixo para cima: o de cima e o mais proximo do jogador, e o de baixo e o mais distante.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 				
 				ImGui::BeginDisabled(!re4t::cfg->bSideShowEmList);
-				ImGui::Checkbox("Only show ESL-spawned##side", &re4t::cfg->bSideOnlyShowESLSpawned);
-				ImGui::Checkbox("Show simplified names##side", &re4t::cfg->bSideShowSimpleNames);
+				ImGui::Checkbox("Mostrar apenas gerados por ESL##side", &re4t::cfg->bSideOnlyShowESLSpawned);
+				ImGui::Checkbox("Mostrar nomes simplificados##side", &re4t::cfg->bSideShowSimpleNames);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped("HP display mode:");
-				ImGui::RadioButton("Don't show##side", &re4t::cfg->iSideEmHPMode, 0); ImGui::SameLine();
-				ImGui::RadioButton("Bar##side", &re4t::cfg->iSideEmHPMode, 1); ImGui::SameLine();
-				ImGui::RadioButton("Text##side", &re4t::cfg->iSideEmHPMode, 2);
+				ImGui::TextWrapped("Modo de exibicao do HP:");
+				ImGui::RadioButton("Nao mostrar##side", &re4t::cfg->iSideEmHPMode, 0); ImGui::SameLine();
+				ImGui::RadioButton("Barra##side", &re4t::cfg->iSideEmHPMode, 1); ImGui::SameLine();
+				ImGui::RadioButton("Texto##side", &re4t::cfg->iSideEmHPMode, 2);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Max amount of enemies").x - 10);
+				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Qtd. max. de inimigos").x - 10);
 				ImGui::Spacing();
-				ImGui::InputInt("Max amount of enemies##side", &re4t::cfg->iSideClosestEmsAmount);
+				ImGui::InputInt("Qtd. max. de inimigos##side", &re4t::cfg->iSideClosestEmsAmount);
 
 				ImGui::Spacing();
-				ImGui::SliderFloat("Max distance of enemies##side", &re4t::cfg->fSideMaxEmDistance, 0.0f, 200000.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
+				ImGui::SliderFloat("Distancia max. de inimigos##side", &re4t::cfg->fSideMaxEmDistance, 0.0f, 200000.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
 				ImGui::PopItemWidth();
 				ImGui::EndDisabled();
 
@@ -2762,12 +2762,12 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ColumnSwitch();
 
 				ImGui::Spacing();
-				ImGui::TextWrapped("%s  Area Jump", ICON_FA_SIGN);
+				ImGui::TextWrapped("%s  Salto de area", ICON_FA_SIGN);
 
 				ImGui::SameLine();
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Open new Area Jump window").x - 15.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Abrir nova janela de salto de area").x - 15.0f, 0.0f));
 				ImGui::SameLine();
-				if (ImGui::Button("Open new Area Jump window"))
+				if (ImGui::Button("Abrir nova janela de salto de area"))
 					UI_NewAreaJump();
 
 				ImGui_ItemSeparator();
@@ -2783,12 +2783,12 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ColumnSwitch();
 
 				ImGui::Spacing();
-				ImGui::TextWrapped("%s  Filter Tool", ICON_FA_CAMERA);
+				ImGui::TextWrapped("%s  Ferramenta de filtro", ICON_FA_CAMERA);
 
 				ImGui::SameLine();
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Open new Filter Tool window").x - 15.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Abrir nova janela de filtro").x - 15.0f, 0.0f));
 				ImGui::SameLine();
-				if (ImGui::Button("Open new Filter Tool window"))
+				if (ImGui::Button("Abrir nova janela de filtro"))
 					UI_NewFilterTool();
 
 				ImGui_ItemSeparator();
@@ -2803,12 +2803,12 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped("%s  ID Inspector", ICON_FA_BINOCULARS);
+				ImGui::TextWrapped("%s  Inspetor de ID", ICON_FA_BINOCULARS);
 
 				ImGui::SameLine();
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Open new ID Inspector window").x - 15.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Abrir nova janela do inspetor de ID").x - 15.0f, 0.0f));
 				ImGui::SameLine();
-				if (ImGui::Button("Open new ID Inspector window"))
+				if (ImGui::Button("Abrir nova janela do inspetor de ID"))
 					UI_NewIDInspector();
 
 				ImGui_ItemSeparator();
@@ -2816,7 +2816,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushTextWrapPos();
-				ImGui::Text("Tool for manipulating the game's UI objects.");
+				ImGui::Text("Ferramenta para manipular objetos de UI do jogo.");
 				ImGui::PopTextWrapPos();
 			}
 

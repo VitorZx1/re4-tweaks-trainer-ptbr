@@ -62,18 +62,18 @@ void ItemMgr_Render()
 		static bool show_TREASURE_GEM = true;
 		static bool show_BOTTLECAP = true;
 
-		ImGui::Text("Right-click on an item to make changes.");
+		ImGui::Text("Clique com o botao direito em um item para fazer alteracoes.");
 
 		ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-		ImGui::Text("Filter categories:");
+		ImGui::Text("Filtrar categorias:");
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
 		if (ImGui::BeginTable("itmmgrfilter", 6))
 		{
 			ImGui::TableNextColumn();
 			ImGui::PushID(10101);
-			if (ImGui::Checkbox("Show All", &show_ALL))
+			if (ImGui::Checkbox("Mostrar tudo", &show_ALL))
 			{
 				show_WEAPON = show_ALL;
 				show_AMMO = show_ALL;
@@ -118,7 +118,7 @@ void ItemMgr_Render()
 
 			// Search bar
 			ImGui::PushID("#itmmgrfilter");
-			static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Search");
+			static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Buscar");
 			filterItemMgr.Draw2(searchLabel.c_str(), 220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 			ImGui::PopID();
 
@@ -132,16 +132,16 @@ void ItemMgr_Render()
 
 			ImGui::SameLine();
 
-			ImGui::Text("Columns: %i", columns);
+			ImGui::Text("Colunas: %i", columns);
 
 			ImGui::SameLine();
 
-			if (ImGui::Button("Remove column"))
+			if (ImGui::Button("Remover coluna"))
 				columns--;
 
 			ImGui::SameLine();
 
-			if (ImGui::Button("Add column"))
+			if (ImGui::Button("Adicionar coluna"))
 				columns++;
 
 			columns = std::clamp(columns, 1, 6);
@@ -199,7 +199,7 @@ void ItemMgr_Render()
 					if (EItemId_Names[int(item_id)])
 						name = std::string(ITEM_TYPE_Names[curInfo.type_2]) + ": " + EItemId_Names[int(item_id)];
 					else
-						name = std::string(ITEM_TYPE_Names[curInfo.type_2]) + ": " + std::to_string(int(item_id)) + " (missing name)";
+						name = std::string(ITEM_TYPE_Names[curInfo.type_2]) + ": " + std::to_string(int(item_id)) + " (nome ausente)";
 
 					if (stackable)
 						name += " (" + std::to_string(itmPtr->num_2) + ")";
@@ -249,7 +249,7 @@ void ItemMgr_Render()
 									bool disable = ((maxFirePower == 1) && (maxFiringSpeed == 1) && (maxReloadSpeed == 1) && (maxCapacity == 1));
 
 									ImGui::BeginDisabled(disable);
-									if (ImGui::Button("Adjust upgrades"))
+									if (ImGui::Button("Ajustar melhorias"))
 									{
 										// Get wep's current values
 										customFirePower = itmPtr->getFirePower() + 1;
@@ -257,7 +257,7 @@ void ItemMgr_Render()
 										customReloadSpeed = itmPtr->getReloadSpeed() + 1;
 										customCapacity = itmPtr->getCapacity() + 1;
 
-										ImGui::OpenPopup("Adjust upgrades");
+										ImGui::OpenPopup("Ajustar melhorias");
 									}
 									ImGui::EndDisabled();
 
@@ -265,24 +265,24 @@ void ItemMgr_Render()
 									ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 									ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
-									if (ImGui::BeginPopupModal("Adjust upgrades", NULL, ImGuiWindowFlags_AlwaysAutoResize))
+									if (ImGui::BeginPopupModal("Ajustar melhorias", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 									{
 										ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 
 										ImGui::BeginDisabled(maxFirePower == 1);
-										ImGui::SliderInt("Fire Power", &customFirePower, 1, maxFirePower, "%d", ImGuiSliderFlags_NoInput);
+										ImGui::SliderInt("Poder de fogo", &customFirePower, 1, maxFirePower, "%d", ImGuiSliderFlags_NoInput);
 										ImGui::EndDisabled();
 
 										ImGui::BeginDisabled(maxFiringSpeed == 1);
-										ImGui::SliderInt("Firing Speed", &customFiringSpeed, 1, maxFiringSpeed, "%d", ImGuiSliderFlags_NoInput);
+										ImGui::SliderInt("Vel. de disparo", &customFiringSpeed, 1, maxFiringSpeed, "%d", ImGuiSliderFlags_NoInput);
 										ImGui::EndDisabled();
 
 										ImGui::BeginDisabled(maxReloadSpeed == 1);
-										ImGui::SliderInt("Reload Speed", &customReloadSpeed, 1, maxReloadSpeed, "%d", ImGuiSliderFlags_NoInput);
+										ImGui::SliderInt("Vel. de recarga", &customReloadSpeed, 1, maxReloadSpeed, "%d", ImGuiSliderFlags_NoInput);
 										ImGui::EndDisabled();
 
 										ImGui::BeginDisabled(maxCapacity == 1);
-										ImGui::SliderInt("Capacity", &customCapacity, 1, maxCapacity, "%d", ImGuiSliderFlags_NoInput);
+										ImGui::SliderInt("Capacidade", &customCapacity, 1, maxCapacity, "%d", ImGuiSliderFlags_NoInput);
 										ImGui::EndDisabled();
 
 										ImGui::PopItemWidth();
@@ -307,7 +307,7 @@ void ItemMgr_Render()
 
 										ImGui::SameLine();
 
-										if (ImGui::Button("Cancel", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
+										if (ImGui::Button("Cancelar", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
 										{
 											ImGui::CloseCurrentPopup();
 										}
@@ -322,11 +322,11 @@ void ItemMgr_Render()
 									int maxAmmo = itmPtr->getMaxAmmo();
 
 									ImGui::BeginDisabled(maxAmmo < 2);
-									if (ImGui::Button("Change ammo count"))
+									if (ImGui::Button("Alterar municao"))
 									{
 										newAmmo = itmPtr->getAmmo();
 										ignoreMaxAmmo = false;
-										ImGui::OpenPopup("Change ammo count");
+										ImGui::OpenPopup("Alterar municao");
 									}
 									ImGui::EndDisabled();
 
@@ -334,14 +334,14 @@ void ItemMgr_Render()
 									ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 									ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
-									if (ImGui::BeginPopupModal("Change ammo count", NULL, ImGuiWindowFlags_AlwaysAutoResize))
+									if (ImGui::BeginPopupModal("Alterar municao", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 									{
 										ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0, 0));
-										ImGui::Checkbox("Ignore ammo limit", &ignoreMaxAmmo);
+										ImGui::Checkbox("Ignorar limite de municao", &ignoreMaxAmmo);
 										ImGui::PopStyleVar();
 
 										ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-										ImGui::SliderInt("Ammo count", &newAmmo, 0, ignoreMaxAmmo ? 999 : maxAmmo);
+										ImGui::SliderInt("Qtd. de municao", &newAmmo, 0, ignoreMaxAmmo ? 999 : maxAmmo);
 										ImGui::PopItemWidth();
 
 										ImGui::Separator();
@@ -355,7 +355,7 @@ void ItemMgr_Render()
 
 										ImGui::SameLine();
 
-										if (ImGui::Button("Cancel", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
+										if (ImGui::Button("Cancelar", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
 										{
 											ImGui::CloseCurrentPopup();
 										}
@@ -369,20 +369,20 @@ void ItemMgr_Render()
 							{
 								static int newAmount = 1;
 
-								if (ImGui::Button("Change stack amount"))
+								if (ImGui::Button("Alterar quantidade"))
 								{
 									newAmount = itmPtr->num_2;
-									ImGui::OpenPopup("Change stack amount");
+									ImGui::OpenPopup("Alterar quantidade");
 								}
 
 								// Always center this window when appearing
 								ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 								ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
-								if (ImGui::BeginPopupModal("Change stack amount", NULL, ImGuiWindowFlags_AlwaysAutoResize))
+								if (ImGui::BeginPopupModal("Alterar quantidade", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 								{
 									ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-									ImGui::SliderInt("Stack count", &newAmount, 1, curInfo.maxNum_4);
+									ImGui::SliderInt("Quantidade", &newAmount, 1, curInfo.maxNum_4);
 									ImGui::PopItemWidth();
 
 									ImGui::Separator();
@@ -396,7 +396,7 @@ void ItemMgr_Render()
 
 									ImGui::SameLine();
 
-									if (ImGui::Button("Cancel", ImVec2(120, 0)))
+									if (ImGui::Button("Cancelar", ImVec2(120, 0)))
 									{
 										ImGui::CloseCurrentPopup();
 									}
@@ -409,10 +409,10 @@ void ItemMgr_Render()
 								static bool DontAskAgain = false;
 
 								ImGui::BeginDisabled(!itmPtr);
-								if (ImGui::Button("Delete item"))
+								if (ImGui::Button("Excluir item"))
 								{
 									if (!DontAskAgain)
-										ImGui::OpenPopup("Delete item");
+										ImGui::OpenPopup("Excluir item");
 									else
 										ItemMgr->erase(itmPtr);
 								}
@@ -422,23 +422,23 @@ void ItemMgr_Render()
 								ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 								ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
-								if (ImGui::BeginPopupModal("Delete item", NULL, ImGuiWindowFlags_AlwaysAutoResize))
+								if (ImGui::BeginPopupModal("Excluir item", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 								{
-									ImGui::Text("Are you sure you want to delete this item?\n\n");
+									ImGui::Text("Tem certeza que deseja excluir este item?\n\n");
 									ImGui::Separator();
 
 									ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0, 0));
-									ImGui::Checkbox("Don't ask next time", &DontAskAgain);
+									ImGui::Checkbox("Nao perguntar novamente", &DontAskAgain);
 									ImGui::PopStyleVar();
 
-									if (ImGui::Button("Yes", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
+									if (ImGui::Button("Sim", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
 									{
 										ItemMgr->erase(itmPtr);
 										ImGui::CloseCurrentPopup();
 									}
 
 									ImGui::SameLine();
-									if (ImGui::Button("Cancel", ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
+									if (ImGui::Button("Cancelar", ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
 									ImGui::EndPopup();
 								}
 							}
@@ -447,15 +447,15 @@ void ItemMgr_Render()
 							ImGui::EndDisabled();
 
 							if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && disable)
-								ImGui::SetTooltip("Items can only be edited while outside of menus.");
+								ImGui::SetTooltip("Itens so podem ser editados fora dos menus.");
 
-							if (ImGui::Button("Close"))
+							if (ImGui::Button("Fechar"))
 								ImGui::CloseCurrentPopup();
 
 							ImGui::EndPopup();
 						}
 						if (ImGui::IsItemHovered())
-							ImGui::SetTooltip("Right-click to open popup");
+							ImGui::SetTooltip("Clique com o botao direito para abrir");
 					}
 				}
 			}
@@ -475,12 +475,12 @@ void ItemMgr_Render()
 		// Item adder popup
 		{
 			ImGui::BeginDisabled(disable);
-			if (ImGui::Button("Add items to inventory"))
-				ImGui::OpenPopup("Inventory Item Adder");
+			if (ImGui::Button("Adicionar itens ao inventario"))
+				ImGui::OpenPopup("Adicionar item ao inventario");
 			ImGui::EndDisabled();
 
 			if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && disable)
-				ImGui::SetTooltip("Items can only be added while outside of menus.");
+				ImGui::SetTooltip("Itens so podem ser adicionados fora dos menus.");
 
 			// Always center this window when appearing
 			ImVec2 center = ImGui::GetMainViewport()->GetCenter();
@@ -495,7 +495,7 @@ void ItemMgr_Render()
 
 			ImGui::SetNextWindowSizeConstraints(ImVec2(min_x, min_y), ImVec2(max_x, max_y));
 
-			if (ImGui::BeginPopupModal("Inventory Item Adder", NULL))
+			if (ImGui::BeginPopupModal("Adicionar item ao inventario", NULL))
 			{
 				// Inventory Item Adder
 				static bool show_ALL = true;
@@ -510,14 +510,14 @@ void ItemMgr_Render()
 				static bool show_TREASURE_GEM = true;
 				static bool show_BOTTLECAP = true;
 
-				ImGui::Text("Filter categories:");
+				ImGui::Text("Filtrar categorias:");
 
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
 				if (ImGui::BeginTable("itmadderfilter", 6))
 				{
 					ImGui::TableNextColumn();
 					ImGui::PushID(10001);
-					if (ImGui::Checkbox("Show All", &show_ALL))
+					if (ImGui::Checkbox("Mostrar tudo", &show_ALL))
 					{
 						show_WEAPON = show_ALL;
 						show_AMMO = show_ALL;
@@ -561,7 +561,7 @@ void ItemMgr_Render()
 
 					// Search bar
 					ImGui::PushID("#itemadderfilter");
-					static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Search");
+					static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Buscar");
 					filterItemAdder.Draw2(searchLabel.c_str(), 220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 					ImGui::PopID();
 
@@ -575,16 +575,16 @@ void ItemMgr_Render()
 
 					ImGui::SameLine();
 
-					ImGui::Text("Columns: %i", columns);
+					ImGui::Text("Colunas: %i", columns);
 
 					ImGui::SameLine();
 
-					if (ImGui::Button("Remove column"))
+					if (ImGui::Button("Remover coluna"))
 						columns--;
 
 					ImGui::SameLine();
 
-					if (ImGui::Button("Add column"))
+					if (ImGui::Button("Adicionar coluna"))
 						columns++;
 
 					columns = std::clamp(columns, 1, 6);
@@ -698,7 +698,7 @@ void ItemMgr_Render()
 				info.id_0 = ITEM_ID(itemId);
 				bio4::itemInfo(ITEM_ID(itemId), &info);
 				if (TweaksDevMode)
-					ImGui::Text("selected: id %d type %d def %d, max %d", info.id_0, info.type_2, info.defNum_3, info.maxNum_4);
+					ImGui::Text("selecionado: id %d tipo %d padrao %d, max %d", info.id_0, info.type_2, info.defNum_3, info.maxNum_4);
 
 				int maxFirePower = 1;
 				int maxFiringSpeed = 1;
@@ -714,7 +714,7 @@ void ItemMgr_Render()
 				}
 
 				ImGui::BeginDisabled(info.type_2 != ITEM_TYPE_WEAPON || wepAdded_ID != 0);
-				ImGui::Text("Weapon Upgrades:");
+				ImGui::Text("Melhorias da arma:");
 				ImGui::EndDisabled();
 
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
@@ -727,29 +727,29 @@ void ItemMgr_Render()
 					ImGui::BeginDisabled(info.type_2 != ITEM_TYPE_WEAPON || wepAdded_ID != 0);
 
 					ImGui::BeginDisabled(maxFirePower == 1);
-					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Fire Power").x - sliderwidth);
-					ImGui::SliderInt("Fire Power", &wepAdded_FirePower, 1, maxFirePower, "%d", ImGuiSliderFlags_NoInput);
+					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Poder de fogo").x - sliderwidth);
+					ImGui::SliderInt("Poder de fogo", &wepAdded_FirePower, 1, maxFirePower, "%d", ImGuiSliderFlags_NoInput);
 					ImGui::PopItemWidth();
 					ImGui::EndDisabled();
 					ImGui::TableNextColumn();
 
 					ImGui::BeginDisabled(maxFiringSpeed == 1);
-					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Firing Speed").x - sliderwidth);
-					ImGui::SliderInt("Firing Speed", &wepAdded_FiringSpeed, 1, maxFiringSpeed, "%d", ImGuiSliderFlags_NoInput);
+					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Vel. de disparo").x - sliderwidth);
+					ImGui::SliderInt("Vel. de disparo", &wepAdded_FiringSpeed, 1, maxFiringSpeed, "%d", ImGuiSliderFlags_NoInput);
 					ImGui::PopItemWidth();
 					ImGui::EndDisabled();
 					ImGui::TableNextColumn();
 
 					ImGui::BeginDisabled(maxReloadSpeed == 1);
-					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Reload Speed").x - sliderwidth);
-					ImGui::SliderInt("Reload Speed", &wepAdded_ReloadSpeed, 1, maxReloadSpeed, "%d", ImGuiSliderFlags_NoInput);
+					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Vel. de recarga").x - sliderwidth);
+					ImGui::SliderInt("Vel. de recarga", &wepAdded_ReloadSpeed, 1, maxReloadSpeed, "%d", ImGuiSliderFlags_NoInput);
 					ImGui::PopItemWidth();
 					ImGui::EndDisabled();
 					ImGui::TableNextColumn();
 
 					ImGui::BeginDisabled(maxCapacity == 1);
-					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Capacity").x - sliderwidth);
-					ImGui::SliderInt("Capacity", &wepAdded_Capacity, 1, maxCapacity, "%d", ImGuiSliderFlags_NoInput);
+					ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Capacidade").x - sliderwidth);
+					ImGui::SliderInt("Capacidade", &wepAdded_Capacity, 1, maxCapacity, "%d", ImGuiSliderFlags_NoInput);
 					ImGui::PopItemWidth();
 					ImGui::EndDisabled();
 
@@ -774,13 +774,13 @@ void ItemMgr_Render()
 
 				ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 				ImGui::BeginDisabled(!stackable);
-				ImGui::InputInt("Stack count", &stackCount);
+				ImGui::InputInt("Quantidade", &stackCount);
 				if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
 				{
 					if (!stackable)
-						ImGui::SetTooltip("The selected item is unable to be stacked.");
+						ImGui::SetTooltip("O item selecionado nao pode ser empilhado.");
 					else
-						ImGui::SetTooltip("Number of items in the stack (max for this item: %d)", info.maxNum_4);
+						ImGui::SetTooltip("Numero de itens na pilha (maximo para este item: %d)", info.maxNum_4);
 				}
 				ImGui::EndDisabled();
 				ImGui::PopItemWidth();
@@ -789,11 +789,11 @@ void ItemMgr_Render()
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::BeginDisabled(!showsInInventory);
-				if (ImGui::Checkbox("Open inventory after adding", &re4t::cfg->bTrainerOpenInventoryOnItemAdd))
+				if (ImGui::Checkbox("Abrir inventario apos adicionar", &re4t::cfg->bTrainerOpenInventoryOnItemAdd))
 					re4t::cfg->WriteSettings(true);
 
 				if (!showsInInventory && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-					ImGui::SetTooltip("The selected item will appear on treasure/file tab instead of inventory.");
+					ImGui::SetTooltip("O item selecionado aparecera na aba de tesouros/arquivos em vez do inventario.");
 				ImGui::EndDisabled();
 
 				// Disable button if no player character, or game wouldn't allow player to open inventory, or inventory is already opened
@@ -804,7 +804,7 @@ void ItemMgr_Render()
 					OptionOpenFlag();
 
 				ImGui::BeginDisabled(disable || wepAdded_ID != 0);
-				if (ImGui::Button("Add Item", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
+				if (ImGui::Button("Adicionar item", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
 				{
 					if (info.type_2 == ITEM_TYPE_WEAPON)
 					{
@@ -836,13 +836,13 @@ void ItemMgr_Render()
 				ImGui::EndDisabled();
 
 				if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && disable)
-					ImGui::SetTooltip("Items can only be added while outside of menus.");
+					ImGui::SetTooltip("Itens so podem ser adicionados fora dos menus.");
 
 				ImGui::SameLine();
 
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Close").x - 97.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Fechar").x - 97.0f, 0.0f));
 				ImGui::SameLine();
-				if (ImGui::Button("Close", ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
+				if (ImGui::Button("Fechar", ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
 
 				ImGui::EndPopup();
 			}
@@ -853,23 +853,23 @@ void ItemMgr_Render()
 		// Clear inventory
 		{
 			ImGui::BeginDisabled(disable);
-			if (ImGui::Button("Clear inventory"))
-				ImGui::OpenPopup("Clear inventory");
+			if (ImGui::Button("Limpar inventario"))
+				ImGui::OpenPopup("Limpar inventario");
 			ImGui::EndDisabled();
 
 			if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && disable)
-				ImGui::SetTooltip("Items can only be removed while outside of menus.");
+				ImGui::SetTooltip("Itens so podem ser removidos fora dos menus.");
 
 			// Always center this window when appearing
 			ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 			ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
-			if (ImGui::BeginPopupModal("Clear inventory", NULL, ImGuiWindowFlags_AlwaysAutoResize))
+			if (ImGui::BeginPopupModal("Limpar inventario", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 			{
-				ImGui::Text("Are you sure you want to delete ALL items?\n\n");
+				ImGui::Text("Tem certeza que deseja excluir TODOS os itens?\n\n");
 				ImGui::Separator();
 
-				if (ImGui::Button("Yes", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
+				if (ImGui::Button("Sim", ImVec2(120 * esHook._cur_monitor_dpi, 0)))
 				{
 					// Disarm current wep
 					ItemMgr->arm(0);
@@ -881,7 +881,7 @@ void ItemMgr_Render()
 				}
 
 				ImGui::SameLine();
-				if (ImGui::Button("Cancel", ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
+				if (ImGui::Button("Cancelar", ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
 				ImGui::EndPopup();
 			}
 		}
@@ -898,7 +898,7 @@ void ItemMgr_Render()
 
 			// Save json
 			{
-				if (ImGui::Button("Save inventory to .json"))
+				if (ImGui::Button("Salvar inventario em .json"))
 				{
 					char timestamp[256];
 					__time64_t time;
@@ -907,7 +907,7 @@ void ItemMgr_Render()
 					_localtime64_s(&ltime, &time);
 					strftime(timestamp, _countof(timestamp), "inventory_%Y-%m-%d_%H-%M-%S", &ltime);
 
-					ImGuiFileDialog::Instance()->OpenDialog("SaveJson", " Choose a File to Save", ".json", ".", timestamp, 1, IGFDUserDatas("SaveFile"), ImGuiFileDialogFlags_ConfirmOverwrite);
+					ImGuiFileDialog::Instance()->OpenDialog("SaveJson", " Escolha um arquivo para salvar", ".json", ".", timestamp, 1, IGFDUserDatas("SaveFile"), ImGuiFileDialogFlags_ConfirmOverwrite);
 					ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByExtention, ".json", ImVec4(1.0f, 1.0f, 0.0f, 0.9f));
 				}
 
@@ -984,9 +984,9 @@ void ItemMgr_Render()
 			// Load json
 			{
 				ImGui::BeginDisabled(disable);
-				if (ImGui::Button("Load inventory from .json"))
+				if (ImGui::Button("Carregar inventario de .json"))
 				{
-					ImGuiFileDialog::Instance()->OpenDialog("LoadJson", " Choose a File to Load", ".json", ".", "", 1, nullptr);
+					ImGuiFileDialog::Instance()->OpenDialog("LoadJson", " Escolha um arquivo para carregar", ".json", ".", "", 1, nullptr);
 					ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByExtention, ".json", ImVec4(1.0f, 1.0f, 0.0f, 0.9f));
 				}
 				ImGui::EndDisabled();
@@ -994,7 +994,7 @@ void ItemMgr_Render()
 				loadBtnWidth = ImGui::GetItemRectSize().x;
 
 				if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && disable)
-					ImGui::SetTooltip("Items can only be added while outside of menus.");
+					ImGui::SetTooltip("Itens so podem ser adicionados fora dos menus.");
 
 				// Show file picker
 				const float min_x = 840.0f * esHook._cur_monitor_dpi;

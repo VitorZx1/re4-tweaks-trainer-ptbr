@@ -137,7 +137,7 @@ void ImGui_SetHotkey(std::string* cfgHotkey, bool supportsCombo)
 	std::string FinalHotkeyCombo;
 
 	// Hacky way to change ImGui's current button label
-	*cfgHotkey = "Press any key...";
+	*cfgHotkey = "Pressione qualquer tecla...";
 
 	bool waitingforkey = true;
 

@@ -155,7 +155,7 @@ void cfgMenuRender()
 
 			ImGui::PopStyleColor();
 			ImGui::SameLine();
-			ImGui::Text("Font Size");
+			ImGui::Text("Tamanho da fonte");
 
 			// cfgMenu title
 			ImGui::SetCursorPos(ImVec2(12, 45));
@@ -166,7 +166,7 @@ void cfgMenuRender()
 
 			// Display
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##display", "Display", active, inactive, MenuTab::Display, ICON_FA_DESKTOP, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##display", "Tela", active, inactive, MenuTab::Display, ICON_FA_DESKTOP, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Audio
@@ -181,57 +181,57 @@ void cfgMenuRender()
 
 			// Keyboard
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##keyboard", "Keyboard", active, inactive, MenuTab::Keyboard, ICON_FA_KEYBOARD, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##keyboard", "Teclado", active, inactive, MenuTab::Keyboard, ICON_FA_KEYBOARD, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Controller
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##controller", "Controller", active, inactive, MenuTab::Controller, ICON_FA_JOYSTICK, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##controller", "Controle", active, inactive, MenuTab::Controller, ICON_FA_JOYSTICK, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Frame rate
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##framerate", "Frame rate", active, inactive, MenuTab::Framerate, ICON_FA_CHESS_CLOCK, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##framerate", "Taxa de quadros", active, inactive, MenuTab::Framerate, ICON_FA_CHESS_CLOCK, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Gameplay
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##gameplay", "Gameplay", active, inactive, MenuTab::Gameplay, ICON_FA_BIOHAZARD, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##gameplay", "Jogabilidade", active, inactive, MenuTab::Gameplay, ICON_FA_BIOHAZARD, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 			
 			// Misc
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##misc", "Misc", active, inactive, MenuTab::Misc, ICON_FA_COG, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##misc", "Diversos", active, inactive, MenuTab::Misc, ICON_FA_COG, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Memory
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##memory", "Memory", active, inactive, MenuTab::Memory, ICON_FA_CALCULATOR, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##memory", "Memoria", active, inactive, MenuTab::Memory, ICON_FA_CALCULATOR, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Hotkeys
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			ImGui_TabButton("##hotkeys", "Hotkeys", active, inactive, MenuTab::Hotkeys, ICON_FA_LAMBDA, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui_TabButton("##hotkeys", "Atalhos", active, inactive, MenuTab::Hotkeys, ICON_FA_LAMBDA, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
 			if (!re4t::cfg->bTrainerEnable)
 			{
 				if (ImGui_TabButton("##trainer", "Trainer", active, inactive, MenuTab::Trainer, ICON_FA_SHOE_PRINTS, ImColor(255, 255, 255, 60), ImColor(255, 255, 255, 60), btn_size))
-					ImGui::OpenPopup("Trainer menu");
+					ImGui::OpenPopup("Menu do Trainer");
 
 				// Always center this window when appearing
 				ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 				ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 
-				if (ImGui::BeginPopupModal("Trainer menu", NULL, ImGuiWindowFlags_AlwaysAutoResize))
+				if (ImGui::BeginPopupModal("Menu do Trainer", NULL, ImGuiWindowFlags_AlwaysAutoResize))
 				{
-					ImGui::Text("Warning: this section contains cheats & patches that may ruin your game experience,\nor break things in the game.\n\nAre you sure you want to use the trainer menu?\n\n");
+					ImGui::Text("Aviso: esta secao contem cheats e patches que podem prejudicar sua experiencia,\nou quebrar partes do jogo.\n\nTem certeza que deseja usar o menu Trainer?\n\n");
 					ImGui::Separator();
 
 					ImGui::SetCursorPos(ImVec2(ImGui::GetWindowWidth() - 265, ImGui::GetCursorPos().y));
 
-					if (ImGui::Button("Yes", ImVec2(120, 0)))
+					if (ImGui::Button("Sim", ImVec2(120, 0)))
 					{
 						re4t::cfg->bTrainerEnable = true;
 						re4t::cfg->WriteSettings(true);
@@ -241,7 +241,7 @@ void cfgMenuRender()
 					ImGui::SetItemDefaultFocus();
 					ImGui::SameLine();
 
-					if (ImGui::Button("Cancel", ImVec2(120, 0)))
+					if (ImGui::Button("Cancelar", ImVec2(120, 0)))
 					{
 						Tab = MenuTab::Display;
 						ImGui::CloseCurrentPopup();
@@ -269,7 +269,7 @@ void cfgMenuRender()
 
 			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.00f));
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
-			if (ImGui::Button(ICON_FA_ERASER" Discard", ImVec2(sl_btn_size_x, sl_btn_size_y)))
+			if (ImGui::Button(ICON_FA_ERASER" Descartar", ImVec2(sl_btn_size_x, sl_btn_size_y)))
 			{
 				float oldSize = re4t::cfg->fFontSizeScale;
 
@@ -281,7 +281,7 @@ void cfgMenuRender()
 
 			ImGui::SameLine();
 
-			if (ImGui::Button(ICON_FA_CODE" Save", ImVec2(sl_btn_size_x, sl_btn_size_y)))
+			if (ImGui::Button(ICON_FA_CODE" Salvar", ImVec2(sl_btn_size_x, sl_btn_size_y)))
 			{
 				// Parse key combos on save
 				re4t::cfg->ParseHotkeys();
@@ -305,13 +305,16 @@ void cfgMenuRender()
 			ImGui::BeginChild("top right", ImVec2(0, topright_size_y));
 			ImGui::PopStyleColor();
 
-			// "Pause game" option
-			if (ImGui::Checkbox("Pause game", &bPauseGameWhileInCfgMenu))
+			// "Pausar jogo" option
+			if (ImGui::Checkbox("Pausar jogo", &bPauseGameWhileInCfgMenu))
 			{
 				PauseGame(bCfgMenuOpen && bPauseGameWhileInCfgMenu);
 			}
 			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Keep the game frozen while the config menu is open");
+				ImGui::SetTooltip("Mantem o jogo congelado enquanto o menu de configuracao esta aberto");
+
+			ImGui::SameLine();
+			ImGui::Text("( Tradução Trainer Feito por Vitor)");
 
 			// Unsaved changes tip
 			float tip_offset = 45.0f;
@@ -322,7 +325,7 @@ void cfgMenuRender()
 			{
 				ImGui::SameLine();
 
-				const char* txt = "You have unsaved changes!";
+				const char* txt = "Voce tem alteracoes nao salvas!";
 
 				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(txt).x - tip_offset, ImGui::GetContentRegionAvail().y / 3.0f));
 				ImGui::SameLine();
@@ -331,11 +334,11 @@ void cfgMenuRender()
 
 			// Search bar
 			ImGui::PushID("#optionsfilter");
-			static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Search");
+			static const std::string searchLabel = ICON_FA_SEARCH + std::string(" Buscar");
 			OptionsFilter.Draw2(searchLabel.c_str(), 150.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
 			ImGui::PopID();
 			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Search for options in this tab");
+				ImGui::SetTooltip("Buscar opcoes nesta aba");
 
 			ImGui::SameLine();
 			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.00f));
@@ -348,7 +351,7 @@ void cfgMenuRender()
 			{
 				ImGui::SameLine();
 
-				const char* txt = "Changes that have been made require the game to be restarted!";
+				const char* txt = "As alteracoes feitas exigem reiniciar o jogo!";
 
 				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(txt).x - tip_offset, ImGui::GetContentRegionAvail().y));
 				ImGui::SameLine();
@@ -372,7 +375,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Display)
 			{
-				if (ImGui::BeginTable("Display", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Tela", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -381,7 +384,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("UseVulkanRenderer", &re4t::dxvk::cfg->bUseVulkanRenderer))
+						if (ImGui::Checkbox("Usar renderizador Vulkan##UseVulkanRenderer", &re4t::dxvk::cfg->bUseVulkanRenderer))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -389,40 +392,40 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Enables the use of the DXVK-based vulkan renderer, which provides better performance on newer hardware.");
-						ImGui::TextWrapped("(Not recommended on older GPUs)");
+						ImGui::TextWrapped("Ativa o renderizador Vulkan baseado em DXVK, que oferece melhor desempenho em hardware mais novo.");
+						ImGui::TextWrapped("(Nao recomendado em GPUs antigas)");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::BeginDisabled(!re4t::dxvk::cfg->bUseVulkanRenderer);
 
-						if (ImGui::Checkbox("ShowFPS", &re4t::dxvk::cfg->bShowFPS))
+						if (ImGui::Checkbox("Mostrar FPS##ShowFPS", &re4t::dxvk::cfg->bShowFPS))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
 						}
 
-						ImGui::TextWrapped("Shows a frame rate counter on the top left of the screen.");
+						ImGui::TextWrapped("Mostra um contador de FPS no canto superior esquerdo da tela.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						if (ImGui::Checkbox("ShowGPULoad", &re4t::dxvk::cfg->bShowGPULoad))
+						if (ImGui::Checkbox("Mostrar carga da GPU##ShowGPULoad", &re4t::dxvk::cfg->bShowGPULoad))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
 						}
 
-						ImGui::TextWrapped("Shows a estimated GPU load. May be inaccurate.");
+						ImGui::TextWrapped("Mostra uma carga estimada da GPU. Pode ser impreciso.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						if (ImGui::Checkbox("ShowDeviceInfo", &re4t::dxvk::cfg->bShowDeviceInfo))
+						if (ImGui::Checkbox("Mostrar informacoes do dispositivo##ShowDeviceInfo", &re4t::dxvk::cfg->bShowDeviceInfo))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
 						}
 
-						ImGui::TextWrapped("Shows the name of the GPU and the driver version.");
+						ImGui::TextWrapped("Mostra o nome da GPU e a versao do driver.");
 
 						ImGui::EndDisabled();
 					}
@@ -432,7 +435,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("FOVAdditional", &re4t::cfg->bEnableFOV))
+						if (ImGui::Checkbox("FOV adicional##FOVAdditional", &re4t::cfg->bEnableFOV))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 						}
@@ -441,14 +444,14 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Additional FOV value.");
-						ImGui::TextWrapped("20 seems good for most cases.");
+						ImGui::TextWrapped("Valor adicional de FOV.");
+						ImGui::TextWrapped("20 parece bom para a maioria dos casos.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("FOV Slider").x);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Controle de FOV").x);
 						ImGui::BeginDisabled(!re4t::cfg->bEnableFOV);
-						ImGui::SliderFloat("FOV Slider", &re4t::cfg->fFOVAdditional, 0.0f, 50.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
+						ImGui::SliderFloat("Controle de FOV", &re4t::cfg->fFOVAdditional, 0.0f, 50.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
 						ImGui::PopItemWidth();
 
@@ -461,19 +464,19 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Camera smoothing percentage");
+						ImGui::TextWrapped("Porcentagem de suavizacao da camera");
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Adjusts the smoothness ratio applied to camera movements, some may prefer to lower this.");
-						ImGui::TextWrapped("NOTE: setting to 0 is not recommended, as that will make small camera movements extremely jerky (eg. when character climbs a small bump)");
+						ImGui::TextWrapped("Ajusta a suavizacao aplicada aos movimentos da camera; alguns podem preferir reduzir este valor.");
+						ImGui::TextWrapped("NOTA: definir como 0 nao e recomendado, pois pequenos movimentos da camera ficarao muito bruscos (ex.: quando o personagem sobe uma pequena elevacao)");
 						
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Smoothing").x);
-						if (ImGui::SliderFloat("Smoothing", &re4t::cfg->fCameraSmoothing, 0.0f, 100.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp))
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Suavizacao").x);
+						if (ImGui::SliderFloat("Suavizacao", &re4t::cfg->fCameraSmoothing, 0.0f, 100.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp))
 							Game_SetCameraSmoothness(re4t::cfg->fCameraSmoothing / 100.0f);
 
 						ImGui::PopItemWidth();
@@ -484,7 +487,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("DisableVsync", &re4t::cfg->bDisableVsync))
+						if (ImGui::Checkbox("Desativar V-Sync##DisableVsync", &re4t::cfg->bDisableVsync))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 
@@ -496,7 +499,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Force V-Sync to be disabled. For some reason the vanilla game doesn't provide a functional way to do this.");
+						ImGui::TextWrapped("Forca o V-Sync a ficar desativado. Por algum motivo, o jogo original nao oferece uma forma funcional de fazer isso.");
 					}
 
 					// Aspect ratio tweaks
@@ -505,45 +508,45 @@ void cfgMenuRender()
 						ImGui_ColumnSwitch();
 
 						ImGui::Spacing();
-						ImGui::TextWrapped("Aspect ratio tweaks");
+						ImGui::TextWrapped("Ajustes de proporcao");
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("UltraWideAspectSupport", &re4t::cfg->bUltraWideAspectSupport);
-						ImGui::TextWrapped("Fixes the incorrect aspect ratio when playing in ultrawide resolutions, preventing the image from being cut off and the HUD appearing off-screen.");
-						ImGui::TextWrapped("(Change the resolution for this setting to take effect)");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Suporte ultrawide##UltraWideAspectSupport", &re4t::cfg->bUltraWideAspectSupport);
+						ImGui::TextWrapped("Corrige a proporcao incorreta em resolucoes ultrawide, evitando cortes na imagem e HUD fora da tela.");
+						ImGui::TextWrapped("(Altere a resolucao para esta opcao fazer efeito)");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::BeginDisabled(!re4t::cfg->bUltraWideAspectSupport);
-						if (ImGui::Checkbox("SideAlignHUD", &re4t::cfg->bSideAlignHUD))
+						if (ImGui::Checkbox("Alinhar HUD na lateral##SideAlignHUD", &re4t::cfg->bSideAlignHUD))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							re4t::HUDTweaks::ResetLifeMeter();
 						}
 
-						ImGui::TextWrapped("Moves the HUD to the right side of the screen.");
+						ImGui::TextWrapped("Move o HUD para o lado direito da tela.");
 
 						ImGui::Spacing();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("StretchFullscreenImages", &re4t::cfg->bStretchFullscreenImages);
-						ImGui::TextWrapped("Streches some images to fit the screen, such as the images shown when reading \"Files\".");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Esticar imagens em tela cheia##StretchFullscreenImages", &re4t::cfg->bStretchFullscreenImages);
+						ImGui::TextWrapped("Estica algumas imagens para caber na tela, como imagens exibidas ao ler \"Arquivos\".");
 
 						ImGui::Spacing();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("StretchVideos", &re4t::cfg->bStretchVideos);
-						ImGui::TextWrapped("Streches pre-rendered videos to fit the screen.");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Esticar videos##StretchVideos", &re4t::cfg->bStretchVideos);
+						ImGui::TextWrapped("Estica videos pre-renderizados para caber na tela.");
 						ImGui::EndDisabled();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui_ItemSeparator2();
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Remove16by10BlackBars", &re4t::cfg->bRemove16by10BlackBars);
-						ImGui::TextWrapped("Removes top and bottom black bars that are present when playing in 16:10. Will crop a few pixels from each side of the screen.");
-						ImGui::TextWrapped("(Change the resolution for this setting to take effect)");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Remover barras pretas 16:10##Remove16by10BlackBars", &re4t::cfg->bRemove16by10BlackBars);
+						ImGui::TextWrapped("Remove barras pretas superiores e inferiores presentes em 16:10. Cortara alguns pixels de cada lado da tela.");
+						ImGui::TextWrapped("(Altere a resolucao para esta opcao fazer efeito)");
 					}
 
 					// FixDPIScale
@@ -551,7 +554,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("FixDPIScale", &re4t::cfg->bFixDPIScale))
+						if (ImGui::Checkbox("Corrigir escala DPI##FixDPIScale", &re4t::cfg->bFixDPIScale))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -560,7 +563,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Forces game to run at normal 100%% DPI scaling, fixes resolution issues for players that have above 100%% DPI scaling set.");
+						ImGui::TextWrapped("Forca o jogo a rodar com escala DPI normal de 100%%, corrigindo problemas de resolucao para quem usa escala acima de 100%%.");
 					}
 
 					// FixDisplayMode
@@ -568,7 +571,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("FixDisplayMode", &re4t::cfg->bFixDisplayMode))
+						if (ImGui::Checkbox("Corrigir modo de exibicao##FixDisplayMode", &re4t::cfg->bFixDisplayMode))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -577,17 +580,17 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allows game to use non - 60Hz refresh rates in fullscreen, fixing the black screen issue people have when starting the game.");
+						ImGui::TextWrapped("Permite que o jogo use taxas de atualizacao diferentes de 60 Hz em tela cheia, corrigindo tela preta ao iniciar.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::BeginDisabled(!re4t::cfg->bFixDisplayMode);
-						if (ImGui::Checkbox("OnlyShowHighestRefreshRates", &re4t::cfg->bOnlyShowHighestRefreshRates))
+						if (ImGui::Checkbox("Mostrar apenas maiores Hz##OnlyShowHighestRefreshRates", &re4t::cfg->bOnlyShowHighestRefreshRates))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
 						}
-						ImGui::TextWrapped("When using FixDisplayMode, only display the highest refresh rate available for each resolution in the game's config menu.");
+						ImGui::TextWrapped("Ao usar FixDisplayMode, mostra apenas a maior taxa de atualizacao disponivel para cada resolucao no menu de configuracao do jogo.");
 						ImGui::EndDisabled();
 					}
 
@@ -596,17 +599,17 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("OverrideLaserColor", &re4t::cfg->bOverrideLaserColor);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Substituir cor do laser##OverrideLaserColor", &re4t::cfg->bOverrideLaserColor);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Overrides the color of the laser sights.");
-						ImGui::TextWrapped("Note: The game's vanilla config.ini contains a setting to change the alpha/opacity of the laser, but since it doesn't work, we don't include it here.");
+						ImGui::TextWrapped("Substitui a cor das miras laser.");
+						ImGui::TextWrapped("Nota: o config.ini original tem uma opcao para alterar alfa/opacidade do laser, mas como ela nao funciona, nao foi incluida aqui.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui::BeginDisabled(!re4t::cfg->bOverrideLaserColor || re4t::cfg->bRainbowLaser);
-						ImGui::ColorEdit4("Laser color picker", fLaserColorPicker, ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoInputs);
+						ImGui::ColorEdit4("Seletor de cor do laser", fLaserColorPicker, ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoInputs);
 						if (ImGui::IsItemEdited())
 						{
 							re4t::cfg->iLaserR = (int)(fLaserColorPicker[0] * 255.0f);
@@ -618,7 +621,7 @@ void cfgMenuRender()
 						ImGui::Spacing();
 
 						ImGui::BeginDisabled(!re4t::cfg->bOverrideLaserColor);
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("RainbowLaser", &re4t::cfg->bRainbowLaser);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Laser arco-iris##RainbowLaser", &re4t::cfg->bRainbowLaser);
 						ImGui::EndDisabled();
 
 						if (!re4t::cfg->bOverrideLaserColor)
@@ -630,12 +633,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("RestorePickupTransparency", &re4t::cfg->bRestorePickupTransparency);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Restaurar transparencia de coleta##RestorePickupTransparency", &re4t::cfg->bRestorePickupTransparency);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Restores transparency on the item pickup screeen.");
+						ImGui::TextWrapped("Restaura a transparencia na tela de coleta de item.");
 					}
 
 					// DisableBrokenFilter03
@@ -643,13 +646,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("DisableBrokenFilter03", &re4t::cfg->bDisableBrokenFilter03);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Desativar filtro 03 quebrado##DisableBrokenFilter03", &re4t::cfg->bDisableBrokenFilter03);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("This filter was originally meant to add an extra glow effect on certain fire sources, but it was broken when the game was ported to the Xbox 360, making the entire image have an orange tint overlay applied to it.");
-						ImGui::TextWrapped("(if you're using the HD Project, you should disable this option)");
+						ImGui::TextWrapped("Este filtro deveria adicionar brilho extra a certas fontes de fogo, mas foi quebrado no port de Xbox 360, aplicando uma tonalidade laranja em toda a imagem.");
+						ImGui::TextWrapped("(se voce usa o HD Project, deve desativar esta opcao)");
 					}
 
 					// FixBlurryImage
@@ -657,12 +660,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixBlurryImage", &re4t::cfg->bFixBlurryImage);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir imagem borrada##FixBlurryImage", &re4t::cfg->bFixBlurryImage);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes a problem related to a vertex buffer that caused the image to be slightly blurred, making the image much sharper and clearer.");
+						ImGui::TextWrapped("Corrige um problema de vertex buffer que deixava a imagem levemente borrada, tornando-a mais nitida e clara.");
 					}
 
 					// DisableFilmGrain
@@ -670,12 +673,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("DisableFilmGrain", &re4t::cfg->bDisableFilmGrain);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Desativar granulado##DisableFilmGrain", &re4t::cfg->bDisableFilmGrain);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Disables the film grain overlay that is present in most sections of the game.");
+						ImGui::TextWrapped("Desativa o granulado de filme presente na maioria das secoes do jogo.");
 					}
 
 					// FixWaterScaling
@@ -683,13 +686,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ImproveWater", &re4t::cfg->bImproveWater);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Melhorar agua##ImproveWater", &re4t::cfg->bImproveWater);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10));
-						ImGui::TextWrapped("Improves some of the water effects, fixing the \"jelly-like\" water that is present in some areas.");
-						ImGui::TextWrapped("(if you're using the HD Project, you should disable this option)");
+						ImGui::TextWrapped("Melhora alguns efeitos de agua, corrigindo a agua com aspecto gelatinoso em algumas areas.");
+						ImGui::TextWrapped("(se voce usa o HD Project, deve desativar esta opcao)");
 					}
 
 					// EnableGCBlur
@@ -697,7 +700,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("EnableGCBlur", &re4t::cfg->bEnableGCBlur))
+						if (ImGui::Checkbox("Ativar desfoque GC##EnableGCBlur", &re4t::cfg->bEnableGCBlur))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -706,22 +709,22 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Restores DoF blurring from the GC version, which was removed/unimplemented in later ports.");
+						ImGui::TextWrapped("Restaura o desfoque DoF da versao GC, removido/nao implementado em ports posteriores.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						if (ImGui::RadioButton("Enhanced", &iGCBlurMode, 0))
+						if (ImGui::RadioButton("Melhorado", &iGCBlurMode, 0))
 							re4t::cfg->bUseEnhancedGCBlur = true;
 						ImGui::Indent(29.0);
-						ImGui::TextWrapped("Slightly improved implementation to look better on modern high-definition displays.");
+						ImGui::TextWrapped("Implementacao levemente melhorada para telas modernas de alta definicao.");
 						ImGui::Unindent(29.0);
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						if (ImGui::RadioButton("Classic", &iGCBlurMode, 1))
+						if (ImGui::RadioButton("Classico", &iGCBlurMode, 1))
 							re4t::cfg->bUseEnhancedGCBlur = false;
 						ImGui::Indent(29.0);
-						ImGui::TextWrapped("The original GC implementation.");
+						ImGui::TextWrapped("A implementacao original do GC.");
 						ImGui::Unindent(29.0);
 
 					}
@@ -731,7 +734,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("EnableGCScopeBlur", &re4t::cfg->bEnableGCScopeBlur))
+						if (ImGui::Checkbox("Ativar desfoque de mira GC##EnableGCScopeBlur", &re4t::cfg->bEnableGCScopeBlur))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -740,7 +743,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Restores outer-scope blurring when using a scope, which was removed/unimplemented in later ports.");
+						ImGui::TextWrapped("Restaura o desfoque externo ao usar mira, removido/nao implementado em ports posteriores.");
 					}
 
 					// WindowBorderless
@@ -748,7 +751,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("WindowBorderless", &re4t::cfg->bWindowBorderless))
+						if (ImGui::Checkbox("Janela sem bordas##WindowBorderless", &re4t::cfg->bWindowBorderless))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 
@@ -763,13 +766,13 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Whether to use a borderless-window when using windowed-mode.");
+						ImGui::TextWrapped("Define se usa janela sem bordas no modo janela.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui_ItemSeparator2();
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						if (ImGui::Checkbox("EnableWindowResize", &re4t::cfg->bEnableWindowResize))
+						if (ImGui::Checkbox("Permitir redimensionar janela##EnableWindowResize", &re4t::cfg->bEnableWindowResize))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 
@@ -781,25 +784,25 @@ void cfgMenuRender()
 							}
 						}
 
-						ImGui::TextWrapped("When playing in windowed mode, allow the game window to be resized by dragging the window borders.");
+						ImGui::TextWrapped("No modo janela, permite redimensionar a janela arrastando suas bordas.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui_ItemSeparator2();
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Position to draw the game window when using windowed mode.");
-						ImGui::TextWrapped("-1 will use the games default (usually places it at 0,0)");
+						ImGui::TextWrapped("Posicao da janela do jogo no modo janela.");
+						ImGui::TextWrapped("-1 usa o padrao do jogo (geralmente posiciona em 0,0)");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui::BeginDisabled(re4t::cfg->bRememberWindowPos);
 						ImGui::PushItemWidth(150 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-						ImGui::InputInt("X Pos", &re4t::cfg->iWindowPositionX);
-						ImGui::InputInt("Y Pos", &re4t::cfg->iWindowPositionY);
+						ImGui::InputInt("Pos X", &re4t::cfg->iWindowPositionX);
+						ImGui::InputInt("Pos Y", &re4t::cfg->iWindowPositionY);
 						ImGui::PopItemWidth();
 						ImGui::EndDisabled();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						if (ImGui::Checkbox("RememberWindowPos", &re4t::cfg->bRememberWindowPos))
+						if (ImGui::Checkbox("Lembrar posicao da janela##RememberWindowPos", &re4t::cfg->bRememberWindowPos))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 
@@ -812,7 +815,7 @@ void cfgMenuRender()
 								re4t::cfg->iWindowPositionY = rect.top;
 							}
 						}
-						ImGui::TextWrapped("Remember the last window position. This automatically updates the \"X Pos\" and \"Y Pos\" values above.");
+						ImGui::TextWrapped("Lembra a ultima posicao da janela. Atualiza automaticamente os valores \"Pos X\" e \"Pos Y\" acima.");
 					}
 
 					if ((OptionsFilter.PassFilter("RepositionHUD Offset") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
@@ -820,7 +823,7 @@ void cfgMenuRender()
 						ImGui_ColumnSwitch();
 
 						// Reposition HUD
-						if (ImGui::Checkbox("RepositionHUD", &re4t::cfg->bRepositionHUD))
+						if (ImGui::Checkbox("Reposicionar HUD##RepositionHUD", &re4t::cfg->bRepositionHUD))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							if (re4t::cfg->bRepositionHUD)
@@ -831,18 +834,18 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Move the life meter HUD relative to its default position.");
-						ImGui::TextWrapped("(Hold Ctrl to make larger adjustments)");
+						ImGui::TextWrapped("Move o HUD de vida em relacao a posicao padrao.");
+						ImGui::TextWrapped("(Segure Ctrl para ajustes maiores)");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui::BeginDisabled(!re4t::cfg->bRepositionHUD);
 						ImGui::PushItemWidth(150 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-						if (ImGui::InputFloat("X Offset", &re4t::cfg->fHUDOffsetX, 0.1f, 1.0f))
+						if (ImGui::InputFloat("Deslocamento X", &re4t::cfg->fHUDOffsetX, 0.1f, 1.0f))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							re4t::HUDTweaks::UpdateHUDOffsets();
 						}
-						if (ImGui::InputFloat("Y Offset", &re4t::cfg->fHUDOffsetY, 0.1f, 1.0f))
+						if (ImGui::InputFloat("Deslocamento Y", &re4t::cfg->fHUDOffsetY, 0.1f, 1.0f))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							re4t::HUDTweaks::UpdateHUDOffsets();
@@ -856,7 +859,7 @@ void cfgMenuRender()
 						ImGui_ColumnSwitch();
 
 						//SmallerHUD 
-						if (ImGui::Checkbox("SmallerHUD", &re4t::cfg->bSmallerHUD))
+						if (ImGui::Checkbox("HUD menor##SmallerHUD", &re4t::cfg->bSmallerHUD))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							re4t::HUDTweaks::ResetLifeMeter();
@@ -864,16 +867,16 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Makes the life meter HUD smaller.");
+						ImGui::TextWrapped("Deixa o HUD de vida menor.");
 
 						// SmallerActionPrompts
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SmallerActionPrompts", &re4t::cfg->bSmallerActionPrompts);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Prompts de acao menores##SmallerActionPrompts", &re4t::cfg->bSmallerActionPrompts);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Makes interact button and QTE prompts smaller.");
+						ImGui::TextWrapped("Deixa botoes de interacao e prompts de QTE menores.");
 					}
 
 					// HideZoomControlHints 
@@ -881,12 +884,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("HideZoomControlHints", &re4t::cfg->bHideZoomControlHints);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Ocultar dicas de zoom##HideZoomControlHints", &re4t::cfg->bHideZoomControlHints);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Hides zoom control reminders from the weapon scope and binocular HUDs.");
+						ImGui::TextWrapped("Oculta lembretes de controle de zoom nas miras de armas e no HUD dos binoculos.");
 					}
 
 					ImGui_ColumnFinish();
@@ -906,21 +909,21 @@ void cfgMenuRender()
 						ImGui_ColumnSwitch();
 
 						ImGui::Spacing();
-						ImGui::TextWrapped("Adjust the volume of the game");
+						ImGui::TextWrapped("Ajusta o volume do jogo");
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Cutscene Volume will also affect volume of merchant screen dialogue, as that seems to be handled the same way as cutscenes.");
+						ImGui::TextWrapped("Volume de cutscenes tambem afeta dialogos da tela do mercador, pois parecem usar o mesmo sistema.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Cutscene Volume").x);
-						bool changed = ImGui::SliderInt("Master Volume", &re4t::cfg->iVolumeMaster, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
-						changed |= ImGui::SliderInt("Music Volume", &re4t::cfg->iVolumeBGM, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
-						changed |= ImGui::SliderInt("Effect Volume", &re4t::cfg->iVolumeSE, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
-						changed |= ImGui::SliderInt("Cutscene Volume", &re4t::cfg->iVolumeCutscene, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Volume de cutscenes").x);
+						bool changed = ImGui::SliderInt("Volume geral", &re4t::cfg->iVolumeMaster, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
+						changed |= ImGui::SliderInt("Volume da musica", &re4t::cfg->iVolumeBGM, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
+						changed |= ImGui::SliderInt("Volume de efeitos", &re4t::cfg->iVolumeSE, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
+						changed |= ImGui::SliderInt("Volume de cutscenes", &re4t::cfg->iVolumeCutscene, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::PopItemWidth();
 
 						if (changed)
@@ -935,13 +938,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("RestoreGCSoundEffects", &re4t::cfg->bRestoreGCSoundEffects);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Restaurar sons do GC##RestoreGCSoundEffects", &re4t::cfg->bRestoreGCSoundEffects);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Restores certain sound effects that were changed from the original GC release.");
-						ImGui::TextWrapped("(currently only changes sound of the knife)");
+						ImGui::TextWrapped("Restaura certos efeitos sonoros alterados em relacao ao GC original.");
+						ImGui::TextWrapped("(atualmente altera apenas o som da faca)");
 					}
 
 					// SilenceArmoredAshley
@@ -949,13 +952,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SilenceArmoredAshley", &re4t::cfg->bSilenceArmoredAshley);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Silenciar Ashley blindada##SilenceArmoredAshley", &re4t::cfg->bSilenceArmoredAshley);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Silence Ashley's armored outfit (\"Special 2\").");
-						ImGui::TextWrapped("For those who also hate the constant \"Clank Clank Clank\".");
+						ImGui::TextWrapped("Silencia a roupa blindada da Ashley (\"Especial 2\").");
+						ImGui::TextWrapped("Para quem tambem odeia o constante \"Clank Clank Clank\".");
 					}
 
 					ImGui_ColumnFinish();
@@ -974,39 +977,39 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("CameraImprovements", &re4t::cfg->bCameraImprovements);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Melhorias de camera##CameraImprovements", &re4t::cfg->bCameraImprovements);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Provides a small set of camera tweaks:");
+						ImGui::TextWrapped("Fornece um pequeno conjunto de ajustes de camera:");
 
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Aim weapons in the direction the camera is pointing to");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Stop camera from being randomly reset");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Allow full 360 degree movement");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Smoother and more responsive movement");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Mirar armas na direcao para onde a camera aponta");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Impedir reset aleatorio da camera");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Permitir movimento completo em 360 graus");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Movimento mais suave e responsivo");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::BeginDisabled(!re4t::cfg->bCameraImprovements);
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ResetCameraAfterUsingWeapons", &re4t::cfg->bResetCameraAfterUsingWeapons);
-						ImGui::TextWrapped("Center the camera after using weapons.");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Recentralizar camera apos armas##ResetCameraAfterUsingWeapons", &re4t::cfg->bResetCameraAfterUsingWeapons);
+						ImGui::TextWrapped("Centraliza a camera apos usar armas.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ResetCameraAfterUsingKnife", &re4t::cfg->bResetCameraAfterUsingKnife);
-						ImGui::TextWrapped("Center the camera after using the knife.");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Recentralizar camera apos faca##ResetCameraAfterUsingKnife", &re4t::cfg->bResetCameraAfterUsingKnife);
+						ImGui::TextWrapped("Centraliza a camera apos usar a faca.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ResetCameraWhenRunning", &re4t::cfg->bResetCameraWhenRunning);
-						ImGui::TextWrapped("Center the camera when the run key is pressed.");
-						ImGui::TextWrapped("Only used if MouseTurning isn't enabled.");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Recentralizar camera ao correr##ResetCameraWhenRunning", &re4t::cfg->bResetCameraWhenRunning);
+						ImGui::TextWrapped("Centraliza a camera quando a tecla de correr e pressionada.");
+						ImGui::TextWrapped("Usado apenas se MouseTurning nao estiver ativo.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Camera sensitivity").x);
-						ImGui::SliderFloat("Camera sensitivity", &re4t::cfg->fCameraSensitivity, 0.50f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Sensibilidade da camera").x);
+						ImGui::SliderFloat("Sensibilidade da camera", &re4t::cfg->fCameraSensitivity, 0.50f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
 						ImGui::PopItemWidth();
 					}
@@ -1016,35 +1019,35 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("UseMouseTurning", &re4t::cfg->bUseMouseTurning);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Virar com o mouse##UseMouseTurning", &re4t::cfg->bUseMouseTurning);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Provides alternative ways to turn the character using the mouse.");
-						ImGui::TextWrapped("\"Modern\" aiming mode in the game's settings is recommended.");
+						ImGui::TextWrapped("Fornece formas alternativas de virar o personagem usando o mouse.");
+						ImGui::TextWrapped("O modo de mira \"Moderno\" nas configuracoes do jogo e recomendado.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::RadioButton("Type A", &re4t::cfg->iMouseTurnType, MouseTurnTypes::TypeA);
 						ImGui::Indent(29.0);
-						ImGui::TextWrapped("The character's rotation is influenced by the camera's position, similar to Resident Evil 6.");
-						ImGui::TextWrapped("Using CameraImprovements is recommended.");
+						ImGui::TextWrapped("A rotacao do personagem e influenciada pela posicao da camera, parecido com Resident Evil 6.");
+						ImGui::TextWrapped("Usar CameraImprovements e recomendado.");
 						ImGui::Unindent(29.0);
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::RadioButton("Type B", &re4t::cfg->iMouseTurnType, MouseTurnTypes::TypeB);
 						ImGui::Indent(29.0);
-						ImGui::TextWrapped("The character's rotation is directly changed by the mouse, similar to Resident Evil 5.");
+						ImGui::TextWrapped("A rotacao do personagem e alterada diretamente pelo mouse, parecido com Resident Evil 5.");
 						ImGui::Unindent(29.0);
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Type B sensitivity").x - 60);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Sensibilidade tipo B").x - 60);
 						ImGui::BeginDisabled(!(re4t::cfg->bUseMouseTurning && (re4t::cfg->iMouseTurnType == MouseTurnTypes::TypeB)));
 						ImGui::Indent(29.0);
-						ImGui::SliderFloat("Type B sensitivity", &re4t::cfg->fTurnTypeBSensitivity, 0.50f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+						ImGui::SliderFloat("Sensibilidade tipo B", &re4t::cfg->fTurnTypeBSensitivity, 0.50f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
 						ImGui::PopItemWidth();
 						ImGui::Unindent(29.0);
@@ -1055,14 +1058,14 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("UseRawMouseInput", &re4t::cfg->bUseRawMouseInput);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Usar Raw Input do mouse##UseRawMouseInput", &re4t::cfg->bUseRawMouseInput);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Makes the game use Raw Input for aiming and turning (if MouseTurning is enabled).");
-						ImGui::TextWrapped("Greatly improves mouse input by removing negative/positive accelerations that were being applied both by the game and by Direct Input.");
-						ImGui::TextWrapped("This option automatically enables the game's \"Modern\" aiming mode, and is incompatible with the \"Classic\" mode.");
+						ImGui::TextWrapped("Faz o jogo usar Raw Input para mirar e virar (se MouseTurning estiver ativo).");
+						ImGui::TextWrapped("Melhora bastante a entrada do mouse removendo aceleracoes negativas/positivas aplicadas pelo jogo e pelo Direct Input.");
+						ImGui::TextWrapped("Esta opcao ativa automaticamente o modo de mira \"Moderno\" do jogo e e incompativel com o modo \"Classico\".");
 					}
 
 					// DetachCameraFromAim
@@ -1070,14 +1073,14 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("DetachCameraFromAim", &re4t::cfg->bDetachCameraFromAim);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Separar camera da mira##DetachCameraFromAim", &re4t::cfg->bDetachCameraFromAim);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("When using the \"Modern\" mouse setting, the game locks the camera position to the aiming position, making both move together.");
-						ImGui::TextWrapped("Although this is the expected behavior in most games, some people might prefer to keep the original camera behavior while also having the benefits from \"Modern\" aiming.");
-						ImGui::TextWrapped("Enabling this will also restore the horizontal aiming sway that was lost when the devs implemented \"Modern\" aiming.");
+						ImGui::TextWrapped("Ao usar o mouse \"Moderno\", o jogo trava a camera na posicao de mira, fazendo ambos se moverem juntos.");
+						ImGui::TextWrapped("Embora isso seja esperado na maioria dos jogos, alguns podem preferir manter o comportamento original da camera com os beneficios da mira \"Moderna\".");
+						ImGui::TextWrapped("Ativar isto tambem restaura a oscilacao horizontal da mira perdida quando os devs implementaram a mira \"Moderna\".");
 					}
 
 					// FixSniperZoom
@@ -1085,12 +1088,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixSniperZoom", &re4t::cfg->bFixSniperZoom);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir zoom de sniper##FixSniperZoom", &re4t::cfg->bFixSniperZoom);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Prevents the camera from being randomly displaced after you zoom with a sniper rifle when using keyboard and mouse.");
+						ImGui::TextWrapped("Impede deslocamentos aleatorios da camera apos dar zoom com rifle sniper usando teclado e mouse.");
 					}
 
 					// FixSniperFocus
@@ -1098,7 +1101,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("FixSniperFocus", &re4t::cfg->bFixSniperFocus))
+						if (ImGui::Checkbox("Corrigir foco de sniper##FixSniperFocus", &re4t::cfg->bFixSniperFocus))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1107,8 +1110,8 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("When zooming in and out with the sniper rifle, this option makes the \"focus\" animation look similar to how it looks like with a controller.");
-						ImGui::TextWrapped("Requires EnableGCBlur to be enabled.");
+						ImGui::TextWrapped("Ao aproximar/afastar com rifle sniper, esta opcao deixa a animacao de foco parecida com a do controle.");
+						ImGui::TextWrapped("Requer EnableGCBlur ativado.");
 					}
 
 					// FixRetryLoadMouseSelector
@@ -1116,13 +1119,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixRetryLoadMouseSelector", &re4t::cfg->bFixRetryLoadMouseSelector);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir seletor Retry/Load##FixRetryLoadMouseSelector", &re4t::cfg->bFixRetryLoadMouseSelector);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Prevents the game from overriding your selection in the \"Retry / Load\" screen when moving the mouse before confirming an action.");
-						ImGui::TextWrapped("This bug usually causes people to return to the main menu by mistake, when they actually wanted to just restart from the last checkpoint.");
+						ImGui::TextWrapped("Impede o jogo de substituir sua selecao na tela \"Retry / Load\" ao mover o mouse antes de confirmar.");
+						ImGui::TextWrapped("Esse bug geralmente faz a pessoa voltar ao menu principal por engano, quando queria reiniciar do ultimo checkpoint.");
 					}
 
 					ImGui_ColumnFinish();
@@ -1132,7 +1135,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Keyboard)
 			{
-				if (ImGui::BeginTable("Keyboard", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Teclado", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1141,7 +1144,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("FallbackToEnglishKeyIcons", &re4t::cfg->bFallbackToEnglishKeyIcons))
+						if (ImGui::Checkbox("Usar icones de teclas em ingles##FallbackToEnglishKeyIcons", &re4t::cfg->bFallbackToEnglishKeyIcons))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1151,7 +1154,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Game will turn keys invisible for certain unsupported keyboard languages, enabling this should make game use English keys for unsupported ones instead (requires game restart)");
+						ImGui::TextWrapped("O jogo deixa teclas invisiveis em alguns idiomas de teclado nao suportados; ativar isto faz o jogo usar teclas em ingles nesses casos (requer reiniciar)");
 					}
 
 					// AllowReloadWithoutAiming_kbm
@@ -1159,7 +1162,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("AllowReloadWithoutAiming", &re4t::cfg->bAllowReloadWithoutAiming_kbm))
+						if (ImGui::Checkbox("Permitir recarregar sem mirar##AllowReloadWithoutAiming", &re4t::cfg->bAllowReloadWithoutAiming_kbm))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1169,17 +1172,17 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Removes the need to be aiming the weapon before you can reload it.");
+						ImGui::TextWrapped("Remove a necessidade de estar mirando para recarregar a arma.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui_ItemSeparator2();
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ReloadWithoutZoom", &re4t::cfg->bReloadWithoutZoom_kbm);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Recarregar sem zoom##ReloadWithoutZoom", &re4t::cfg->bReloadWithoutZoom_kbm);
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Don't zoom in when reloading without aiming.");
-						ImGui::TextWrapped("Not usually recomended, since the zooming in and out masks some animation quirks when the reload ends.");
+						ImGui::TextWrapped("Nao aproxima a camera ao recarregar sem mirar.");
+						ImGui::TextWrapped("Geralmente nao recomendado, pois o zoom disfarca algumas falhas de animacao ao terminar a recarga.");
 					}
 
 					ImGui_ColumnFinish();
@@ -1189,7 +1192,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Controller)
 			{
-				if (ImGui::BeginTable("Controller", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Controle", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1198,18 +1201,18 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("OverrideControllerSensitivity", &re4t::cfg->bOverrideControllerSensitivity);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Substituir sensibilidade do controle##OverrideControllerSensitivity", &re4t::cfg->bOverrideControllerSensitivity);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Change the controller sensitivity. For some reason the vanilla game doesn't have an option to change it for controllers, only for the mouse.");
+						ImGui::TextWrapped("Altera a sensibilidade do controle. Por algum motivo, o jogo original so tem opcao para mouse.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Sensitivity Slider").x);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Controle de sensibilidade").x);
 						ImGui::BeginDisabled(!re4t::cfg->bOverrideControllerSensitivity);
-						ImGui::SliderFloat("Sensitivity Slider", &re4t::cfg->fControllerSensitivity, 0.50f, 4.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+						ImGui::SliderFloat("Controle de sensibilidade", &re4t::cfg->fControllerSensitivity, 0.50f, 4.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
 						ImGui::PopItemWidth();
 
@@ -1222,12 +1225,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("RemoveExtraXinputDeadzone", &re4t::cfg->bRemoveExtraXinputDeadzone);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Remover zona morta extra XInput##RemoveExtraXinputDeadzone", &re4t::cfg->bRemoveExtraXinputDeadzone);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Removes unnecessary deadzones that were added for Xinput controllers.");
+						ImGui::TextWrapped("Remove zonas mortas desnecessarias adicionadas a controles XInput.");
 					}
 
 					// EnableDeadzoneOverride
@@ -1235,20 +1238,20 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("EnableDeadzoneOverride", &re4t::cfg->bOverrideXinputDeadzone);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Substituir zona morta##EnableDeadzoneOverride", &re4t::cfg->bOverrideXinputDeadzone);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Change the Xinput controller deadzone.");
-						ImGui::TextWrapped("(Unrelated to the previous option)");
-						ImGui::TextWrapped("The game's default is 1, but that seems unnecessarily large, so we default to 0.4 instead.");
+						ImGui::TextWrapped("Altera a zona morta do controle XInput.");
+						ImGui::TextWrapped("(Sem relacao com a opcao anterior)");
+						ImGui::TextWrapped("O padrao do jogo e 1, mas parece grande demais; por isso usamos 0.4 como padrao.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Deadzone Slider").x);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Controle de zona morta").x);
 						ImGui::BeginDisabled(!re4t::cfg->bOverrideXinputDeadzone);
-						ImGui::SliderFloat("Deadzone Slider", &re4t::cfg->fXinputDeadzone, 0.0f, 3.5f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+						ImGui::SliderFloat("Controle de zona morta", &re4t::cfg->fXinputDeadzone, 0.0f, 3.5f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
 						ImGui::PopItemWidth();
 
@@ -1264,12 +1267,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SmoothAnalogTurning", &re4t::cfg->bSmoothAnalogTurning);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Virada analogica suave##SmoothAnalogTurning", &re4t::cfg->bSmoothAnalogTurning);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Use analog directional input to turn when moving forwards and backwards, similar to Resident Evil 5's type A/B controls.");
+						ImGui::TextWrapped("Usa entrada analogica direcional para virar ao mover para frente e para tras, parecido com controles tipo A/B de Resident Evil 5.");
 					}
 
 					// AllowReloadWithoutAiming_controller
@@ -1277,16 +1280,16 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("AllowReloadWithoutAiming", &re4t::cfg->bAllowReloadWithoutAiming_controller);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Permitir recarregar sem mirar##AllowReloadWithoutAiming", &re4t::cfg->bAllowReloadWithoutAiming_controller);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Removes the need to be aiming the weapon before you can reload it.");
-						ImGui::TextWrapped("Warning: this will also change the reload button based on your current controller config type, since the original button is used for sprinting when not aiming.");
+						ImGui::TextWrapped("Remove a necessidade de estar mirando para recarregar a arma.");
+						ImGui::TextWrapped("Aviso: isto tambem muda o botao de recarga conforme o tipo de configuracao do controle, ja que o botao original e usado para correr quando nao esta mirando.");
 						
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("New reload button (Xinput):");
+						ImGui::TextWrapped("Novo botao de recarga (XInput):");
 						ImGui::BulletText("Config Type I: B");
 						ImGui::BulletText("Config Type II & III: X");
 
@@ -1294,11 +1297,11 @@ void cfgMenuRender()
 						ImGui_ItemSeparator2();
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ReloadWithoutZoom", &re4t::cfg->bReloadWithoutZoom_controller);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Recarregar sem zoom##ReloadWithoutZoom", &re4t::cfg->bReloadWithoutZoom_controller);
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Don't zoom in when reloading without aiming.");
-						ImGui::TextWrapped("Not usually recomended, since the zooming in and out masks some animation quirks when the reload ends.");
+						ImGui::TextWrapped("Nao aproxima a camera ao recarregar sem mirar.");
+						ImGui::TextWrapped("Geralmente nao recomendado, pois o zoom disfarca algumas falhas de animacao ao terminar a recarga.");
 					}
 
 					ImGui_ColumnFinish();
@@ -1317,12 +1320,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixFallingItemsSpeed", &re4t::cfg->bFixFallingItemsSpeed);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir velocidade de itens caindo##FixFallingItemsSpeed", &re4t::cfg->bFixFallingItemsSpeed);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes the speed of falling items when using framerates other than 30FPS, making them not fall at double speed.");
+						ImGui::TextWrapped("Corrige a velocidade de queda dos itens em taxas diferentes de 30 FPS, impedindo que caiam em dobro.");
 					}
 
 					// FixCompartmentsOpeningSpeed
@@ -1330,12 +1333,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixCompartmentsOpeningSpeed", &re4t::cfg->bFixCompartmentsOpeningSpeed);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir abertura de compartimentos##FixCompartmentsOpeningSpeed", &re4t::cfg->bFixCompartmentsOpeningSpeed);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes the speed of opening compartments such as drawers, cabinets, chests, boxes, shelves, etc.");
+						ImGui::TextWrapped("Corrige a velocidade de abertura de compartimentos como gavetas, armarios, baus, caixas, prateleiras etc.");
 					}
 
 					// FixMovingGeometrySpeed
@@ -1343,12 +1346,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixMovingGeometrySpeed", &re4t::cfg->bFixMovingGeometrySpeed);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir velocidade de geometrias##FixMovingGeometrySpeed", &re4t::cfg->bFixMovingGeometrySpeed);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes the speed of moving geometry such as: doors, passages, gates, ceilings, etc.");
+						ImGui::TextWrapped("Corrige a velocidade de geometrias moveis como portas, passagens, portoes, tetos etc.");
 					}
 
 					// FixTurningSpeed
@@ -1356,12 +1359,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixTurningSpeed", &re4t::cfg->bFixTurningSpeed);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir velocidade de virada##FixTurningSpeed", &re4t::cfg->bFixTurningSpeed);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes speed of backwards turning when using framerates other than 30FPS.");
+						ImGui::TextWrapped("Corrige a velocidade de giro para tras em taxas diferentes de 30 FPS.");
 					}
 
 					// FixQTE
@@ -1369,13 +1372,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixQTE", &re4t::cfg->bFixQTE);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir QTE##FixQTE", &re4t::cfg->bFixQTE);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("When running in 60 FPS, some QTEs require extremely fast button presses to work. This gets even worse in Professional difficulty, making it seem almost impossible to survive the minecart and the statue bridge QTEs.");
-						ImGui::TextWrapped("This fix makes QTEs that involve rapid button presses much more forgiving.");
+						ImGui::TextWrapped("Em 60 FPS, alguns QTEs exigem apertos extremamente rapidos. Isso piora no Profissional, quase impossibilitando sobreviver ao carrinho da mina e a ponte da estatua.");
+						ImGui::TextWrapped("Esta correcao deixa QTEs de apertar rapidamente muito mais tolerantes.");
 					}
 
 					// FixAshleyBustPhysics
@@ -1383,12 +1386,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixAshleyBustPhysics", &re4t::cfg->bFixAshleyBustPhysics);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir fisica da Ashley##FixAshleyBustPhysics", &re4t::cfg->bFixAshleyBustPhysics);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes difference between 30/60FPS on physics applied to Ashley.");
+						ImGui::TextWrapped("Corrige diferenca entre 30/60 FPS na fisica aplicada a Ashley.");
 					}
 
 					// EnableFastMath
@@ -1396,7 +1399,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("EnableFastMath", &re4t::cfg->bEnableFastMath))
+						if (ImGui::Checkbox("Ativar matematica rapida##EnableFastMath", &re4t::cfg->bEnableFastMath))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1405,8 +1408,8 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Replaces older math functions in the game with much more optimized equivalents.");
-						ImGui::TextWrapped("Experimental, can hopefully improve framerate in some areas that had dips.");
+						ImGui::TextWrapped("Substitui funcoes matematicas antigas do jogo por equivalentes mais otimizadas.");
+						ImGui::TextWrapped("Experimental; pode melhorar a taxa de quadros em algumas areas com quedas.");
 					}
 
 					// ReplaceFramelimiter
@@ -1414,7 +1417,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("ReplaceFramelimiter", &re4t::cfg->bReplaceFramelimiter))
+						if (ImGui::Checkbox("Substituir limitador de FPS##ReplaceFramelimiter", &re4t::cfg->bReplaceFramelimiter))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1423,8 +1426,8 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Replaces the games 60/30FPS framelimiter with our own version, which reduces CPU usage quite a lot.");
-						ImGui::TextWrapped("(experimental, not known if the new framelimiter performs the same as the old one yet)");
+						ImGui::TextWrapped("Substitui o limitador de 60/30 FPS do jogo por uma versao propria, reduzindo bastante o uso de CPU.");
+						ImGui::TextWrapped("(experimental; ainda nao se sabe se o novo limitador se comporta igual ao antigo)");
 					}
 
 					// MultithreadFix
@@ -1432,7 +1435,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("MultithreadFix", &re4t::cfg->bMultithreadFix))
+						if (ImGui::Checkbox("Correcao multithread##MultithreadFix", &re4t::cfg->bMultithreadFix))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1441,8 +1444,8 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Enables fixes for multithreaded DirectX9, giving a slight performance boost");
-						ImGui::TextWrapped("Experimental, in case you have issues with the game crashing/freezing, please try disabling this setting and playing again.");
+						ImGui::TextWrapped("Ativa correcoes para DirectX9 multithread, dando um pequeno ganho de desempenho");
+						ImGui::TextWrapped("Experimental; se o jogo travar/congelar, tente desativar esta opcao e jogar novamente.");
 					}
 
 					// PrecacheModels
@@ -1450,15 +1453,15 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("PrecacheModels", &re4t::cfg->bPrecacheModels);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Precarregar modelos##PrecacheModels", &re4t::cfg->bPrecacheModels);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Forces game to fully cache all models in the level after loading in.");
-						ImGui::TextWrapped("May help with framerate drops when viewing a model for the first time.");
-						ImGui::TextWrapped("(not fully tested, could cause issues if level has many models to load!)");
-						ImGui::TextWrapped("Changes take effect on next level load.");
+						ImGui::TextWrapped("Forca o jogo a carregar em cache todos os modelos da fase apos o carregamento.");
+						ImGui::TextWrapped("Pode ajudar com quedas de FPS ao ver um modelo pela primeira vez.");
+						ImGui::TextWrapped("(nao totalmente testado; pode causar problemas se a fase tiver muitos modelos)");
+						ImGui::TextWrapped("Alteracoes entram em efeito no proximo carregamento de fase.");
 					}
 
 					ImGui_ColumnFinish();
@@ -1468,7 +1471,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Gameplay)
 			{
-				if (ImGui::BeginTable("Gameplay", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Jogabilidade", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1477,12 +1480,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("AshleyJPCameraAngles", &re4t::cfg->bAshleyJPCameraAngles);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Cameras JP da Ashley##AshleyJPCameraAngles", &re4t::cfg->bAshleyJPCameraAngles);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Unlocks the JP-only classic camera angles during Ashley segment.");
+						ImGui::TextWrapped("Desbloqueia angulos classicos de camera exclusivos do Japao durante o segmento da Ashley.");
 					}
 
 					// SeparateWaysProfessional
@@ -1490,12 +1493,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SeparateWaysProfessional", &re4t::cfg->bSeparateWaysProfessional);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Separate Ways Profissional##SeparateWaysProfessional", &re4t::cfg->bSeparateWaysProfessional);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Adds a menu to choose between Normal and Professional difficulty modes when starting a new game of Separate Ways.");
+						ImGui::TextWrapped("Adiciona um menu para escolher Normal ou Profissional ao iniciar Separate Ways.");
 					}
 
 					// EnableNTSCMode
@@ -1503,7 +1506,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("EnableNTSCMode", &re4t::cfg->bEnableNTSCMode))
+						if (ImGui::Checkbox("Ativar modo NTSC##EnableNTSCMode", &re4t::cfg->bEnableNTSCMode))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1512,9 +1515,9 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Unlocks minor difficulty modifiers previously exclusive to the North American console versions of RE4.");
-						ImGui::TextWrapped("Higher starting adaptive difficulty in Normal mode and Separate Ways, higher fixed difficulty in Assignment Ada, and unlocked dynamic difficulty in the Mercenaries village stage.");
-						ImGui::TextWrapped("Bottle caps require 3000 points in the shooting gallery, and Easy difficulty is removed from the title menu.");
+						ImGui::TextWrapped("Desbloqueia pequenos modificadores de dificuldade antes exclusivos das versoes norte-americanas de console de RE4.");
+						ImGui::TextWrapped("Dificuldade adaptativa inicial maior no Normal e Separate Ways, dificuldade fixa maior em Assignment Ada e dificuldade dinamica desbloqueada na vila dos Mercenaries.");
+						ImGui::TextWrapped("Tampinhas exigem 3000 pontos no estande de tiro, e a dificuldade Facil e removida do menu inicial.");
 					}
 
 					// AllowAshleySuplex
@@ -1522,13 +1525,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("AllowAshleySuplex", &re4t::cfg->bAllowAshleySuplex);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Permitir suplex da Ashley##AllowAshleySuplex", &re4t::cfg->bAllowAshleySuplex);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allows Ashley to Suplex enemies in very specific situations.");
-						ImGui::TextWrapped("(previously was only possible in the initial NTSC GameCube ver., was patched out in all later ports.)");
+						ImGui::TextWrapped("Permite que Ashley aplique suplex em inimigos em situacoes bem especificas.");
+						ImGui::TextWrapped("(antes so era possivel na versao inicial NTSC de GameCube; foi removido nos ports posteriores.)");
 					}
 
 					// AllowSellingHandgunSilencer
@@ -1536,7 +1539,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("AllowSellingHandgunSilencer", &re4t::cfg->bAllowSellingHandgunSilencer))
+						if (ImGui::Checkbox("Permitir vender silenciador##AllowSellingHandgunSilencer", &re4t::cfg->bAllowSellingHandgunSilencer))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1545,7 +1548,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allows selling the (normally unused) handgun silencer to the merchant.");
+						ImGui::TextWrapped("Permite vender ao mercador o silenciador de pistola normalmente nao usado.");
 					}
 
 					// BalancedChicagoTypewriter
@@ -1553,7 +1556,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("BalancedChicagoTypewriter", &re4t::cfg->bBalancedChicagoTypewriter))
+						if (ImGui::Checkbox("Chicago Typewriter balanceada##BalancedChicagoTypewriter", &re4t::cfg->bBalancedChicagoTypewriter))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1562,11 +1565,11 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Changes how Leon's Chicago Typewriter works:");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Chicago Typewriter ammo can now drop from dead enemies if the weapon is in the player's inventory.");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("No longer has unlimited ammo by default. Now, unlimited ammo is part of it's exclusive upgrade.");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Fire power greatly reduced. When fully upgraded, it reaches it's vanilla fire power (10).");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Upgrades for it are now available in the Merchant, and all levels should be already unlocked by default.");
+						ImGui::TextWrapped("Altera como a Chicago Typewriter do Leon funciona:");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Municao da Chicago Typewriter pode cair de inimigos mortos se a arma estiver no inventario do jogador.");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Nao tem mais municao infinita por padrao. Agora a municao infinita faz parte da melhoria exclusiva.");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Poder de fogo bastante reduzido. Quando totalmente melhorada, atinge o poder original (10).");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("Melhorias dela agora estao disponiveis no mercador, e todos os niveis devem vir desbloqueados por padrao.");
 					}
 
 					// FixDitmanGlitch
@@ -1574,12 +1577,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixDitmanGlitch", &re4t::cfg->bFixDitmanGlitch);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir glitch Ditman##FixDitmanGlitch", &re4t::cfg->bFixDitmanGlitch);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Fixes the Ditman glitch, which would allow players to increase their walk speed.");
+						ImGui::TextWrapped("Corrige o glitch Ditman, que permitia aumentar a velocidade de caminhada.");
 					}
 
 					// UseSprintToggle
@@ -1587,12 +1590,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("UseSprintToggle", &re4t::cfg->bUseSprintToggle);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Correr por alternancia##UseSprintToggle", &re4t::cfg->bUseSprintToggle);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Changes sprint key to act like a toggle instead of needing to be held.");
+						ImGui::TextWrapped("Faz a tecla de correr funcionar como alternancia em vez de precisar segurar.");
 					}
 
 					// DisableAutomaticReload
@@ -1600,12 +1603,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("DisableAutomaticReload", &re4t::cfg->bDisableAutomaticReload);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Desativar recarga automatica##DisableAutomaticReload", &re4t::cfg->bDisableAutomaticReload);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Disables automatic reload when firing a weapon that's out of ammo.");
+						ImGui::TextWrapped("Desativa recarga automatica ao disparar uma arma sem municao.");
 					}
 
 					// RifleScreenShake
@@ -1613,7 +1616,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("RifleScreenShake", &re4t::cfg->bRifleScreenShake))
+						if (ImGui::Checkbox("Tremor ao disparar rifle##RifleScreenShake", &re4t::cfg->bRifleScreenShake))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 						}
@@ -1622,7 +1625,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Adds a screen shake effect when firing a rifle.");
+						ImGui::TextWrapped("Adiciona tremor de tela ao disparar um rifle.");
 					}
 
 					// QTE options
@@ -1631,21 +1634,21 @@ void cfgMenuRender()
 						// DisableQTE
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("DisableQTE", &re4t::cfg->bDisableQTE);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Desativar QTE##DisableQTE", &re4t::cfg->bDisableQTE);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Disables most of the QTEs, making them pass automatically.");
+						ImGui::TextWrapped("Desativa a maioria dos QTEs, fazendo-os passar automaticamente.");
 
 						// AutomaticMashingQTE
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("AutomaticMashingQTE", &re4t::cfg->bAutomaticMashingQTE);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("QTE de apertar automatico##AutomaticMashingQTE", &re4t::cfg->bAutomaticMashingQTE);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Unlike the previous option, this only automates the \"mashing\" QTEs, making them pass automatically. Prompts are still shown!");
+						ImGui::TextWrapped("Diferente da opcao anterior, automatiza apenas QTEs de apertar rapidamente. Os prompts ainda aparecem!");
 					}
 
 					// Matilda options
@@ -1654,22 +1657,22 @@ void cfgMenuRender()
 						// AllowMatildaQuickturn
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("AllowMatildaQuickturn", &re4t::cfg->bAllowMatildaQuickturn);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Virada rapida com Matilda##AllowMatildaQuickturn", &re4t::cfg->bAllowMatildaQuickturn);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allows quickturning character to camera direction when wielding Matilda.");
-						ImGui::TextWrapped("(only effective if MouseTurning is disabled)");
+						ImGui::TextWrapped("Permite virar rapidamente o personagem para a direcao da camera ao usar Matilda.");
+						ImGui::TextWrapped("(so tem efeito se MouseTurning estiver desativado)");
 
 						// LimitMatildaBurst
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("LimitMatildaBurst", &re4t::cfg->bLimitMatildaBurst);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Limitar rajada da Matilda##LimitMatildaBurst", &re4t::cfg->bLimitMatildaBurst);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Limit the Matilda to one three round burst per trigger pull.");
+						ImGui::TextWrapped("Limita a Matilda a uma rajada de tres tiros por acionamento.");
 					}
 
 					ImGui_ColumnFinish();
@@ -1679,7 +1682,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Misc)
 			{
-				if (ImGui::BeginTable("Misc", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Diversos", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1688,18 +1691,18 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("RestoreDemoVideos", &re4t::cfg->bRestoreDemoVideos);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Restaurar videos demo##RestoreDemoVideos", &re4t::cfg->bRestoreDemoVideos);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Restores the playback of demo videos that play when the game is idle at the main menu or the \"press any key\" screen for about 20 seconds.");
-						ImGui::TextWrapped("By default, the PC port only includes a single demo video (demo0.sfd/demo0eng.sfd).");
-						ImGui::TextWrapped("However, if present in the BIO4/movie folder, re4_tweaks also supports playing the original GameCube videos.");
-						ImGui::TextWrapped("Supported demo videos:");
+						ImGui::TextWrapped("Restaura a reproducao dos videos demo que tocam quando o jogo fica parado no menu principal ou na tela \"pressione qualquer tecla\" por cerca de 20 segundos.");
+						ImGui::TextWrapped("Por padrao, o port de PC inclui apenas um video demo (demo0.sfd/demo0eng.sfd).");
+						ImGui::TextWrapped("Porem, se estiverem presentes na pasta BIO4/movie, o re4_tweaks tambem suporta tocar os videos originais do GameCube.");
+						ImGui::TextWrapped("Videos demo suportados:");
 						ImGui::BulletText("demo0_gc.sfd");
 						ImGui::BulletText("demo1_gc.sfd");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("demo0.sfd/demo0eng.sfd (included in the vanilla game, and also present in the Wii version as \"demo2.sfd\")");
+						ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped("demo0.sfd/demo0eng.sfd (incluido no jogo original e tambem presente na versao Wii como \"demo2.sfd\")");
 					}
 
 					// RestoreAnalogTitleScroll
@@ -1707,13 +1710,13 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("RestoreAnalogTitleScroll", &re4t::cfg->bRestoreAnalogTitleScroll);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Restaurar rolagem analogica do titulo##RestoreAnalogTitleScroll", &re4t::cfg->bRestoreAnalogTitleScroll);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Restores the ability to manipulate the background scroll of the post-new game title menu with the right analog stick or mouse movement.");
-						ImGui::TextWrapped("For keyboard and mouse: Move the mouse while holding CTRL.");
+						ImGui::TextWrapped("Restaura a capacidade de manipular a rolagem do fundo do menu de titulo pos-Novo Jogo com o analogico direito ou o movimento do mouse.");
+						ImGui::TextWrapped("Para teclado e mouse: mova o mouse segurando CTRL.");
 					}
 
 					// ViolenceLevelOverride
@@ -1721,17 +1724,17 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::Text("ViolenceLevelOverride");
+						ImGui::Text("Nivel de violencia");
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allows overriding the level of violence in the game.");
-						ImGui::TextWrapped("Use -1 to leave as games default, 0 for low-violence mode (as used in JP/GER version), or 2 for full violence.");
+						ImGui::TextWrapped("Permite substituir o nivel de violencia do jogo.");
+						ImGui::TextWrapped("Use -1 para manter o padrao do jogo, 0 para modo de baixa violencia (como nas versoes JP/GER) ou 2 para violencia completa.");
 						
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui::PushItemWidth(100 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
-						if (ImGui::InputInt("Violence Level Override", &re4t::cfg->iViolenceLevelOverride))
+						if (ImGui::InputInt("Substituir nivel de violencia", &re4t::cfg->iViolenceLevelOverride))
 						{
 							if (re4t::cfg->iViolenceLevelOverride < -1)
 								re4t::cfg->iViolenceLevelOverride = -1;
@@ -1750,7 +1753,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("AllowMafiaLeonCutscenes", &re4t::cfg->bAllowMafiaLeonCutscenes))
+						if (ImGui::Checkbox("Permitir Leon mafia em cutscenes##AllowMafiaLeonCutscenes", &re4t::cfg->bAllowMafiaLeonCutscenes))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1759,7 +1762,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allows the game to display Leon's mafia outfit (\"Special 2\") on cutscenes.");
+						ImGui::TextWrapped("Permite que o jogo exiba a roupa mafia do Leon (\"Especial 2\") nas cutscenes.");
 					}
 
 					// SkipIntroLogos
@@ -1767,21 +1770,21 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SkipIntroLogos", &re4t::cfg->bSkipIntroLogos);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Pular logos iniciais##SkipIntroLogos", &re4t::cfg->bSkipIntroLogos);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Whether to skip the Capcom etc intro logos when starting the game.");
+						ImGui::TextWrapped("Define se pula os logos de introducao da Capcom etc. ao iniciar o jogo.");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui::BeginDisabled(!re4t::cfg->bSkipIntroLogos);
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SkipMenuFades", &re4t::cfg->bSkipMenuFades);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Pular fades de menu##SkipMenuFades", &re4t::cfg->bSkipMenuFades);
 						ImGui::EndDisabled();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Reduces the length of menu fades/messages (eg. 'Save/Load successful!') and skips the initial \"Resident Evil 4\" logo / \"PRESS ANY KEY\" screen.");
-						ImGui::TextWrapped("(will only take effect when SkipIntroLogos is also set to true)");
+						ImGui::TextWrapped("Reduz a duracao de fades/mensagens de menu (ex.: 'Save/Load successful!') e pula o logo inicial \"Resident Evil 4\" / tela \"PRESS ANY KEY\".");
+						ImGui::TextWrapped("(so tera efeito quando SkipIntroLogos tambem estiver ativado)");
 					}
 
 					// SpeedUpQuitGame
@@ -1789,7 +1792,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("SpeedUpQuitGame", &re4t::cfg->bSpeedUpQuitGame))
+						if (ImGui::Checkbox("Acelerar sair do jogo##SpeedUpQuitGame", &re4t::cfg->bSpeedUpQuitGame))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1798,7 +1801,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Speeds up the unnecessarily slow screen fade that takes place after you press \"Quit\" in the game's main menu.");
+						ImGui::TextWrapped("Acelera o fade de tela desnecessariamente lento apos pressionar \"Quit\" no menu principal do jogo.");
 					}
 
 					// AlwaysShowOriginalTitleBackground
@@ -1806,12 +1809,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("AlwaysShowOriginalTitleBackground", &re4t::cfg->bAlwaysShowOriginalTitleBackground);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Sempre mostrar fundo original##AlwaysShowOriginalTitleBackground", &re4t::cfg->bAlwaysShowOriginalTitleBackground);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("After beating the game, force the game to always show the original main menu background image of Leon and Ashley.");
+						ImGui::TextWrapped("Depois de zerar o jogo, forca sempre o fundo original do menu principal com Leon e Ashley.");
 					}
 
 					// FixSilencedHandgunDescription
@@ -1819,12 +1822,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("FixSilencedHandgunDescription", &re4t::cfg->bFixSilencedHandgunDescription);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Corrigir descricao da pistola silenciada##FixSilencedHandgunDescription", &re4t::cfg->bFixSilencedHandgunDescription);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Updates the silenced handgun's item description to only mention increased critical hit chance when the handgun is fully upgraded.");
+						ImGui::TextWrapped("Atualiza a descricao da pistola silenciada para mencionar aumento de chance critica apenas quando a pistola estiver totalmente melhorada.");
 					}
 
 					// EnableDebugMenu
@@ -1832,7 +1835,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("EnableDebugMenu", &re4t::cfg->bEnableDebugMenu))
+						if (ImGui::Checkbox("Ativar menu debug##EnableDebugMenu", &re4t::cfg->bEnableDebugMenu))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1841,10 +1844,10 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Enables the \"tool menu\" debug menu, present inside the game but unused, and adds a few custom menu entries (\"SAVE GAME\", \"DOF / BLUR MENU\", etc).");
-						ImGui::TextWrapped("Can be opened with the LT+LS button combination (or CTRL+F3 on keyboard by default).");
-						ImGui::TextWrapped("If enabled on the 1.0.6 debug build it'll apply some fixes to the existing debug menu, fixing AREA JUMP etc, but won't add our custom entries due to lack of space.");
-						ImGui::TextWrapped("(may have a rare chance to cause a heap corruption crash when loading a save, but if the game loads fine then there shouldn't be any chance of crashing)");
+						ImGui::TextWrapped("Ativa o menu debug \"tool menu\", presente no jogo mas nao usado, e adiciona algumas entradas personalizadas (\"SAVE GAME\", \"DOF / BLUR MENU\" etc.).");
+						ImGui::TextWrapped("Pode ser aberto com a combinacao LT+LS (ou CTRL+F3 no teclado por padrao).");
+						ImGui::TextWrapped("Se ativado na build debug 1.0.6, aplica correcoes ao menu debug existente, corrigindo AREA JUMP etc., mas nao adiciona entradas personalizadas por falta de espaco.");
+						ImGui::TextWrapped("(pode ter uma chance rara de causar crash por corrupcao de heap ao carregar um save, mas se o jogo carregar bem nao deve haver risco de crash)");
 					}
 
 					// ShowGameOutput
@@ -1852,17 +1855,17 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ShowGameOutput", &re4t::cfg->bShowGameOutput);
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Mostrar saida do jogo##ShowGameOutput", &re4t::cfg->bShowGameOutput);
 
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Displays the game's original logs/debug output into a console window. (F2 by default)");
+						ImGui::TextWrapped("Exibe os logs/saida debug originais do jogo em uma janela de console. (F2 por padrao)");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("SaveGameOutput", &re4t::cfg->bSaveGameOutput);
-						ImGui::TextWrapped("Save the game's output messages to \"game_output.log\".");
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("Salvar saida do jogo##SaveGameOutput", &re4t::cfg->bSaveGameOutput);
+						ImGui::TextWrapped("Salva as mensagens de saida do jogo em \"game_output.log\".");
 					}
 
 					ImGui_ColumnFinish();
@@ -1881,7 +1884,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("AllowHighResolutionSFD", &re4t::cfg->bAllowHighResolutionSFD))
+						if (ImGui::Checkbox("Permitir SFD em alta resolucao##AllowHighResolutionSFD", &re4t::cfg->bAllowHighResolutionSFD))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1890,8 +1893,8 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allocate more memory for SFD movie files, and properly scale its resolution display above 512x336.");
-						ImGui::TextWrapped("Not tested beyond 1920x1080.");
+						ImGui::TextWrapped("Aloca mais memoria para arquivos de video SFD e escala corretamente a exibicao acima de 512x336.");
+						ImGui::TextWrapped("Nao testado acima de 1920x1080.");
 					}
 
 					// RaiseVertexAlloc
@@ -1899,7 +1902,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("RaiseVertexAlloc", &re4t::cfg->bRaiseVertexAlloc))
+						if (ImGui::Checkbox("Aumentar alocacao de vertices##RaiseVertexAlloc", &re4t::cfg->bRaiseVertexAlloc))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1908,8 +1911,8 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allocate more memory for some vertex buffers.");
-						ImGui::TextWrapped("This prevents a crash that can happen when playing with a high FOV.");
+						ImGui::TextWrapped("Aloca mais memoria para alguns vertex buffers.");
+						ImGui::TextWrapped("Isso evita um crash que pode ocorrer ao jogar com FOV alto.");
 					}
 
 					// RaiseInventoryAlloc
@@ -1917,7 +1920,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						if (ImGui::Checkbox("RaiseInventoryAlloc", &re4t::cfg->bRaiseInventoryAlloc))
+						if (ImGui::Checkbox("Aumentar alocacao do inventario##RaiseInventoryAlloc", &re4t::cfg->bRaiseInventoryAlloc))
 						{
 							re4t::cfg->HasUnsavedChanges = true;
 							NeedsToRestart = true;
@@ -1926,7 +1929,7 @@ void cfgMenuRender()
 						ImGui_ItemSeparator();
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-						ImGui::TextWrapped("Allocate more memory for the inventory screen, preventing crashes with high-poly models inside ss_pzzl.dat.");
+						ImGui::TextWrapped("Aloca mais memoria para a tela de inventario, evitando crashes com modelos high-poly dentro de ss_pzzl.dat.");
 					}
 
 					ImGui_ColumnFinish();
@@ -1944,9 +1947,9 @@ void cfgMenuRender()
 
 					ImGui_BeginBackground();
 					ImGui::BeginGroup();
-					ImGui::TextWrapped("Key combinations for various re4_tweaks features.");
-					ImGui::TextWrapped("Most keys can be combined (requiring multiple to be pressed at the same time). To combine, hold one key and press another at the same time.");
-					ImGui::TextWrapped("(Press \"Save\" for changes to take effect.)");
+					ImGui::TextWrapped("Combinacoes de teclas para varios recursos do re4_tweaks.");
+					ImGui::TextWrapped("A maioria das teclas pode ser combinada. Para combinar, segure uma tecla e pressione outra ao mesmo tempo.");
+					ImGui::TextWrapped("(Pressione \"Salvar\" para aplicar as alteracoes.)");
 					ImGui::EndGroup();
 					ImGui_EndBackground();
 
@@ -1955,7 +1958,7 @@ void cfgMenuRender()
 
 				ImGui::Dummy(ImVec2(0.0f, 10.0f));
 
-				if (ImGui::BeginTable("Hotkeys", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Atalhos", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1964,7 +1967,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Key combination to open the re4_tweaks config menu");
+						ImGui::TextWrapped("Combinacao de teclas para abrir o menu de configuracao do re4_tweaks");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::PushID(1);
@@ -1977,7 +1980,7 @@ void cfgMenuRender()
 
 						ImGui::SameLine();
 
-						ImGui::TextWrapped("Open config menu");
+						ImGui::TextWrapped("Abrir menu de configuracao");
 					}
 
 					// Console
@@ -1985,7 +1988,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Key combination to open the re4_tweaks debug console");
+						ImGui::TextWrapped("Combinacao de teclas para abrir o console debug do re4_tweaks");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::PushID(2);
@@ -1998,7 +2001,7 @@ void cfgMenuRender()
 
 						ImGui::SameLine();
 
-						ImGui::TextWrapped("Open console");
+						ImGui::TextWrapped("Abrir console");
 					}
 
 					// Inv flip 
@@ -2006,12 +2009,12 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Key bindings for flipping items in the inventory screen when using keyboard and mouse.");
+						ImGui::TextWrapped("Atalhos para virar itens na tela de inventario usando teclado e mouse.");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Normally, you can only rotate them with the keyboard, not flip them. Flipping was possible in the old PC port and is possible using a controller.");
+						ImGui::TextWrapped("Normalmente, pelo teclado, so e possivel girar os itens, nao vira-los. Virar era possivel no port antigo de PC e com controle.");
 						ImGui::Spacing();
-						ImGui::BulletText("Key combinations not supported");
+						ImGui::BulletText("Combinacoes de teclas nao suportadas");
 						ImGui::Spacing();
 						
 						if (ImGui::BeginTable("inv flip", 2))
@@ -2020,7 +2023,7 @@ void cfgMenuRender()
 							ImGui::Spacing();
 
 							// UP
-							ImGui::TextWrapped("Flip UP");
+							ImGui::TextWrapped("Virar para CIMA");
 							ImGui::PushID(3);
 							if (ImGui::Button(re4t::cfg->sFlipItemUp.c_str(), ImVec2(btn_size_x, 0)))
 							{
@@ -2032,7 +2035,7 @@ void cfgMenuRender()
 							ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 							// DOWN
-							ImGui::TextWrapped("Flip DOWN");
+							ImGui::TextWrapped("Virar para BAIXO");
 							ImGui::PushID(4);
 							if (ImGui::Button(re4t::cfg->sFlipItemDown.c_str(), ImVec2(btn_size_x, 0)))
 							{
@@ -2044,7 +2047,7 @@ void cfgMenuRender()
 							ImGui::TableNextColumn();
 
 							// LEFT
-							ImGui::TextWrapped("Flip LEFT");
+							ImGui::TextWrapped("Virar para ESQUERDA");
 							ImGui::PushID(5);
 							if (ImGui::Button(re4t::cfg->sFlipItemLeft.c_str(), ImVec2(btn_size_x, 0)))
 							{
@@ -2056,7 +2059,7 @@ void cfgMenuRender()
 							ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 							// RIGHT
-							ImGui::TextWrapped("Flip RIGHT");
+							ImGui::TextWrapped("Virar para DIREITA");
 							ImGui::PushID(6);
 							if (ImGui::Button(re4t::cfg->sFlipItemRight.c_str(), ImVec2(btn_size_x, 0)))
 							{
@@ -2074,11 +2077,11 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Key bindings for QTE keys when playing with keyboard and mouse.");
+						ImGui::TextWrapped("Atalhos para teclas de QTE ao jogar com teclado e mouse.");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Unlike the \"official\" way of rebinding keys through usrpInput.ini, this option also changes the on-screen prompt to properly match the selected key.");
-						ImGui::BulletText("Key combinations not supported");
+						ImGui::TextWrapped("Diferente da forma \"oficial\" via usrpInput.ini, esta opcao tambem altera o prompt na tela para corresponder a tecla escolhida.");
+						ImGui::BulletText("Combinacoes de teclas nao suportadas");
 						ImGui::Spacing();
 
 						if (ImGui::BeginTable("qtekey", 2))
@@ -2087,7 +2090,7 @@ void cfgMenuRender()
 							ImGui::Spacing();
 
 							// QTE1
-							ImGui::TextWrapped("QTE key 1");
+							ImGui::TextWrapped("Tecla QTE 1");
 							ImGui::PushID(7);
 							if (ImGui::Button(re4t::cfg->sQTE_key_1.c_str(), ImVec2(btn_size_x, 0)))
 							{
@@ -2099,7 +2102,7 @@ void cfgMenuRender()
 							ImGui::TableNextColumn();
 
 							// QTE2
-							ImGui::TextWrapped("QTE key 2");
+							ImGui::TextWrapped("Tecla QTE 2");
 							ImGui::PushID(8);
 							if (ImGui::Button(re4t::cfg->sQTE_key_2.c_str(), ImVec2(btn_size_x, 0)))
 							{
@@ -2117,10 +2120,10 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Key combination to make the \"tool menu\" debug menu appear.");
+						ImGui::TextWrapped("Combinacao para fazer aparecer o menu debug \"tool menu\".");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("Requires EnableDebugMenu to be enabled.");
+						ImGui::TextWrapped("Requer EnableDebugMenu ativado.");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::PushID(9);
@@ -2133,7 +2136,7 @@ void cfgMenuRender()
 
 						ImGui::SameLine();
 
-						ImGui::TextWrapped("Open debug menu");
+						ImGui::TextWrapped("Abrir menu debug");
 					}
 
 					// MouseTurningModifier
@@ -2141,10 +2144,10 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("MouseTurning camera modifier.");
+						ImGui::TextWrapped("Modificador de camera MouseTurning.");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::TextWrapped("When holding this key combination, MouseTurning is temporarily activated/deactivated.");
+						ImGui::TextWrapped("Ao segurar esta combinacao, MouseTurning e ativado/desativado temporariamente.");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::PushID(10);
@@ -2157,7 +2160,7 @@ void cfgMenuRender()
 
 						ImGui::SameLine();
 
-						ImGui::TextWrapped("MouseTurning modifier");
+						ImGui::TextWrapped("Modificador MouseTurning");
 					}
 
 					// JetSkiTricks 
@@ -2165,7 +2168,7 @@ void cfgMenuRender()
 					{
 						ImGui_ColumnSwitch();
 
-						ImGui::TextWrapped("Key combination for jump tricks during Jet-ski sequence (normally RT+LT on controller)");
+						ImGui::TextWrapped("Combinacao para manobras de salto na sequencia do jet-ski (normalmente RT+LT no controle)");
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 						ImGui::PushID(11);
@@ -2178,7 +2181,7 @@ void cfgMenuRender()
 
 						ImGui::SameLine();
 
-						ImGui::TextWrapped("Trick while riding Jet-ski");
+						ImGui::TextWrapped("Manobra no jet-ski");
 					}
 
 					ImGui_ColumnFinish();
@@ -2213,7 +2216,7 @@ void ShowCfgMenuTip()
 			ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoInputs |
 			ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
 
-		std::string tooltip = std::string("re4_tweaks: Press ") + re4t::cfg->sConfigMenuKeyCombo.c_str() + std::string(" to open the configuration menu");
+		std::string tooltip = std::string("Se quiser ser um forasteiro xiter aperte ") + re4t::cfg->sConfigMenuKeyCombo.c_str();
 
 		ImGui::TextUnformatted(tooltip.data());
 

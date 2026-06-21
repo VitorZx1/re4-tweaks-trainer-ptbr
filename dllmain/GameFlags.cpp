@@ -1237,57 +1237,57 @@ const char* Flags_ROOM_r226_Names[] = {
 
 // make sure to sync any changes here with EItemId (item.h)
 const char* ITEM_TYPE_Names[] = {
-	"Unk0",
-	"Wep",
-	"Ammo",
-	"Wep", // ITEM_TYPE_THROWABLE
-	"Unk4",
-	"Treasure",
-	"Consumable",
-	"Key Item",
-	"Treasure", // ITEM_TYPE_TREASURE_MERCS
-	"Mod",
-	"File",
-	"Misc", // ITEM_TYPE_TREASURE_MAP
-	"Gem",
-	"Bottlecap",
-	"Key Item" // ITEM_TYPE_IMPORTANT
+	"Desc0",
+	"Arma",
+	"Municao",
+	"Arma", // ITEM_TYPE_THROWABLE
+	"Desc4",
+	"Tesouro",
+	"Consumivel",
+	"Item-chave",
+	"Tesouro", // ITEM_TYPE_TREASURE_MERCS
+	"Acessorio",
+	"Arquivo",
+	"Diversos", // ITEM_TYPE_TREASURE_MAP
+	"Joia",
+	"Tampinha",
+	"Item-chave" // ITEM_TYPE_IMPORTANT
 };
 
 const char* EItemId_Names[] = {
-	"Magnum Ammo", // Bullet_45in_H
-	"Hand Grenade",
-	"Incendiary Grenade",
+	"Municao de Magnum", // Bullet_45in_H
+	"Granada de mao",
+	"Granada incendiaria",
 	"Matilda", // VP70
-	"Handgun Ammo", // Bullet_9mm_H
-	"First Aid Spray",
-	"Green Herb", // Herb_G
-	"Rifle Ammo", // Bullet_223in
-	"Chicken Egg", // Hen_Egg
-	"Brown Chicken Egg", // Iodine_Egg
-	"Gold Chicken Egg", // Golden_Egg
+	"Municao de pistola", // Bullet_9mm_H
+	"Spray de primeiros socorros",
+	"Erva verde", // Herb_G
+	"Municao de rifle", // Bullet_223in
+	"Ovo de galinha", // Hen_Egg
+	"Ovo marrom", // Iodine_Egg
+	"Ovo dourado", // Golden_Egg
 	"Luis_Drug",
-	"Plaga Sample", // Parasite_Sample
+	"Amostra de Plaga", // Parasite_Sample
 	"Krauser_Knife",
-	"Flash Grenade", // Light_Grenade
-	"Salazar Family Insignia", // Salazar_Crest
+	"Granada de luz", // Light_Grenade
+	"Insignia da familia Salazar", // Salazar_Crest
 	"Bowgun",
-	"Bowgun Bolts",
-	"Green Herb (X2)", // Herb_G_G
-	"Green Herb (X3)", // Herb_G_G_G
-	"Mixed Herbs (G+R)", // Herb_G_R
-	"Mixed Herbs (G+R+Y)", // Herb_G_R_Y
-	"Mixed Herbs (G+Y)", // Herb_G_Y
+	"Virotes da Bowgun",
+	"Erva verde (X2)", // Herb_G_G
+	"Erva verde (X3)", // Herb_G_G_G
+	"Ervas misturadas (V+R)", // Herb_G_R
+	"Ervas misturadas (V+R+A)", // Herb_G_R_Y
+	"Ervas misturadas (V+A)", // Herb_G_Y
 	"Rocket Launcher (Special)", // Ada_RPG
-	"Shotgun Shells", // Bullet_12gg
-	"Red Herb", // Herb_R
-	"Handcannon Ammo", // Bullet_5in
-	"Hourgalss w/ gold decor (key item)", // Key_Sand_Clock
-	"Yellow Herb", // Herb_Y
-	"Stone Tablet", // Piece_Of_Slate
-	"Lion Ornament", // Golden_Gem
-	"Goat Ornament", // Silver_Gem
-	"TMP Ammo", // Bullet_9mm_M
+	"Cartuchos de escopeta", // Bullet_12gg
+	"Erva vermelha", // Herb_R
+	"Municao da Handcannon", // Bullet_5in
+	"Ampulheta com decoracao de ouro (item-chave)", // Key_Sand_Clock
+	"Erva amarela", // Herb_Y
+	"Tabuleta de pedra", // Piece_Of_Slate
+	"Ornamento de leao", // Golden_Gem
+	"Ornamento de bode", // Silver_Gem
+	"Municao da TMP", // Bullet_9mm_M
 	"Punisher (FN57)", // FN57
 	"Scope (P.R.L. 412)", // Scope_New_Weapon (shows as Punisher w/ Silencer ingame??)
 	"Handgun", // Ruger
@@ -1304,19 +1304,19 @@ const char* EItemId_Names[] = {
 	"Rifle", // S_Field
 	"Rifle (semi-auto)", // HK_Sniper
 	"TMP", // Styer
-	"Activation Key (blue) (r513)", // R513_Key_0a
+	"Chave de ativacao (azul) (r513)", // R513_Key_0a
 	"Styer_St",
-	"Activation Key (red) (r513)",
+	"Chave de ativacao (vermelha) (r513)",
 	"Chicago Typewriter", // Thompson
 	"Rocket Launcher", // RPG7
 	"Mine Thrower", // Mine
 	"Handcannon", // SW500
 	"Knife",
-	"Serpent Ornament", // Cupric_Gem
-	"Moonstone (right half)", // Moon_Spall_1
-	"Insignia Key", // Cult_Key
-	"Round Insignia", // Cult_Crest
-	"False Eye",
+	"Ornamento de serpente", // Cupric_Gem
+	"Pedra da lua (metade direita)", // Moon_Spall_1
+	"Chave da insignia", // Cult_Key
+	"Insignia redonda", // Cult_Crest
+	"Olho falso",
 	"Custom TMP", // Krauser_Machine_Gun
 	"Silencer (Handgun)", // Silencer_9mm
 	"Punisher (Item_40)", // "Item_40" in re4vr
@@ -1327,154 +1327,154 @@ const char* EItemId_Names[] = {
 	"Scope (semi-auto rifle)", // Scope_HK_Sniper
 	"Mine-Darts", // Bullet_Mine_A
 	"Shotgun (Ada)",
-	"Capture Luis Sera", // File_13
-	"Target Practice", // File_14
-	"Luis' Memo", // File_15
-	"Castellan Memo", // File_16
-	"Female Intruder", // File_17
-	"Butler's Memo", // File_18
-	"Sample Retrieved", // File_19
-	"Ritual Preparation", // File_20
-	"Luis' Memo 2", // File_21
+	"Capturar Luis Sera", // File_13
+	"Pratica de tiro", // File_14
+	"Memorando do Luis", // File_15
+	"Memorando do castelao", // File_16
+	"Intrusa", // File_17
+	"Memorando do mordomo", // File_18
+	"Amostra recuperada", // File_19
+	"Preparacao do ritual", // File_20
+	"Memorando do Luis 2", // File_21
 	"HK_Sniper_Thermo",
 	"Krauser's Bow",
 	"Chicago Typewriter (Ada)", // Ada_Machine_Gun
-	"Treasure Map (Castle)", // Treasure_Map_2
-	"Treasure Map (Island)", // Treasure_Map_3
-	"Velvet Blue", // Ore_White
+	"Mapa do tesouro (castelo)", // Treasure_Map_2
+	"Mapa do tesouro (ilha)", // Treasure_Map_3
+	"Veludo azul", // Ore_White
 	"Spinel", // Ore_Black
-	"Pearl Pendant",
-	"Brass Pocket Watch", // Brass_Fob_Watch
-	"Elegant Headdress", // Silver_Whistle
-	"Antique Pipe", // Gold_Dish
-	"Gold Bangle w/ Pearls", // Platinum_Cup
-	"Amber Ring", // Crystal_Mask
+	"Pingente de perola",
+	"Relogio de bolso de latao", // Brass_Fob_Watch
+	"Adorno elegante", // Silver_Whistle
+	"Cachimbo antigo", // Gold_Dish
+	"Bracelete de ouro com perolas", // Platinum_Cup
+	"Anel de ambar", // Crystal_Mask
 	"Beerstein", // Beer_Stein
-	"Green Catseye", // Agate_Green
-	"Red Catseye", // Garnett_Red
-	"Yellow Catseye", // Amber_Yellow
-	"Beerstein w/ (G)", // Beer_Stein_G
-	"Beerstein w/ (R)", // Beer_Stein_R
-	"Beerstein w/ (Y)", // Beer_Stein_Y
-	"Beerstein w/ (G, R)", // Beer_Stein_G_R
-	"Beerstein w/ (G, Y)", // Beer_Stein_G_Y
-	"Beerstein w/ (R, Y)", // Beer_Stein_R_Y
-	"Beerstein w/ (G, R, Y)", // Beer_Stein_G_R_Y
-	"Moonstone (Left half)", // Moon_Spall_2
+	"Olho de gato verde", // Agate_Green
+	"Olho de gato vermelho", // Garnett_Red
+	"Olho de gato amarelo", // Amber_Yellow
+	"Caneca com (V)", // Beer_Stein_G
+	"Caneca com (R)", // Beer_Stein_R
+	"Caneca com (A)", // Beer_Stein_Y
+	"Caneca com (V, R)", // Beer_Stein_G_R
+	"Caneca com (V, A)", // Beer_Stein_G_Y
+	"Caneca com (R, A)", // Beer_Stein_R_Y
+	"Caneca com (V, R, A)", // Beer_Stein_G_R_Y
+	"Pedra da lua (metade esquerda)", // Moon_Spall_2
 	"Chicago Typewriter Ammo", // Bullet_45in_M
 	"S_Field_Sc",
 	"HK_Sniper_Sc",
 	"Infinite Launcher", // Omake_RPG
-	"King's Grail", // Pagan_Grail_1
-	"Queen's Grail", // Pagan_Grail_2
-	"Staff of Royalty", // Pagan_Rod
-	"Gold Bar", // Ingot_Bar
-	"Arrows", // Bullet_Arrow
-	"Bonus Time", // Time_Bonus
-	"Emergency Lock Card Key (R327)", // R327_Card_Key
-	"Bonus Points", // Point_Bonus
-	"Green Catseye (key item)", // Key_Green_Gem
+	"Calice do rei", // Pagan_Grail_1
+	"Calice da rainha", // Pagan_Grail_2
+	"Cetro real", // Pagan_Rod
+	"Barra de ouro", // Ingot_Bar
+	"Flechas", // Bullet_Arrow
+	"Tempo bonus", // Time_Bonus
+	"Cartao-chave da trava de emergencia (R327)", // R327_Card_Key
+	"Pontos bonus", // Point_Bonus
+	"Olho de gato verde (item-chave)", // Key_Green_Gem
 	"Ruby",
-	"Treasure Box S", // Gold_Box_S_Std
-	"Treasure Box L", // Gold_Box_L_Std
-	"Blue Moonstone", // Moon_Crest
-	"Key to the Mine", // Seal_Key
-	"Attache Case S", // Attache_Case_S
-	"Attache Case M", // Attache_Case_M
-	"Attache Case L", // Attache_Case_L
-	"Attache Case XL", // Attache_Case_O
-	"Golden Sword", // Golden_Sword
-	"Iron Key (r50b)", // Key_To_R50b
-	"Stone of Sacrifice", // Dragon_Dream
-	"Storage Room Card Key (r30c)", // Key_To_R30c
-	"Freezer Card Key (r308)", // Key_To_R308
-	"Piece of the Holy Beast, Panther", // Crest_A
-	"Piece of the Holy Beast, Serpent", // Crest_B
-	"Piece of the Holy Beast, Eagle", // Crest_C
-	"Jet-ski Key", // Key_To_Jet_Ski
-	"Dirty Pearl Pendant", // Smelly_Pendant
-	"Dirty Brass Pocket Watch", // Smelly_Fob_Watch
-	"Old Key", // Key_To_Shrine
-	"Camp Key", // Key_To_Barrier
+	"Caixa de tesouro P", // Gold_Box_S_Std
+	"Caixa de tesouro G", // Gold_Box_L_Std
+	"Pedra da lua azul", // Moon_Crest
+	"Chave da mina", // Seal_Key
+	"Maleta P", // Attache_Case_S
+	"Maleta M", // Attache_Case_M
+	"Maleta G", // Attache_Case_L
+	"Maleta GG", // Attache_Case_O
+	"Espada de ouro", // Golden_Sword
+	"Chave de ferro (r50b)", // Key_To_R50b
+	"Pedra do sacrificio", // Dragon_Dream
+	"Cartao-chave da sala de armazenagem (r30c)", // Key_To_R30c
+	"Cartao-chave do freezer (r308)", // Key_To_R308
+	"Peca da besta sagrada, pantera", // Crest_A
+	"Peca da besta sagrada, serpente", // Crest_B
+	"Peca da besta sagrada, aguia", // Crest_C
+	"Chave do jet-ski", // Key_To_Jet_Ski
+	"Pingente de perola sujo", // Smelly_Pendant
+	"Relogio de bolso de latao sujo", // Smelly_Fob_Watch
+	"Chave velha", // Key_To_Shrine
+	"Chave do acampamento", // Key_To_Barrier
 	"Dynamite",
-	"Lift Activation Key", // Key_To_Control_Room
-	"Gold Bangle", // Gold_Bracelet
-	"Elegant Perfume Bottle", // Perfume_Bottle
-	"Mirro w/ Pearls & Rubies", // Pearl_Ruby_Mirror
-	"Waste Disposal Card Key (r30b)", // Key_To_R30b
-	"Elegant Chessboard", // Plush_Chessboard
+	"Chave de ativacao do elevador", // Key_To_Control_Room
+	"Bracelete de ouro", // Gold_Bracelet
+	"Frasco de perfume elegante", // Perfume_Bottle
+	"Espelho com perolas e rubis", // Pearl_Ruby_Mirror
+	"Cartao-chave do descarte de lixo (r30b)", // Key_To_R30b
+	"Tabuleiro de xadrez elegante", // Plush_Chessboard
 	"Riot Gun",
-	"Black Bass",
-	"Hourgalss w/ gold decor", // Sand_Clock
-	"Black Bass (L)",
-	"Illuminados Pendant", // Evil_Gem
+	"Achiga",
+	"Ampulheta com decoracao de ouro", // Sand_Clock
+	"Achiga (G)",
+	"Pingente dos Illuminados", // Evil_Gem
 	"S_Field_Thermo",
-	"Crown", // Pot_Holed_Crown
-	"Crown Jewel", // Kingdom_Heart
-	"Royal Insignia", // Royal_Crest
-	"Crown with Jewels", // Crown_Heart
-	"Crown with an insignia", // Crown_Crest
-	"Salazar Family Crown", // Crown_Heart_Crest
+	"Coroa", // Pot_Holed_Crown
+	"Joia da coroa", // Kingdom_Heart
+	"Insignia real", // Royal_Crest
+	"Coroa com joias", // Crown_Heart
+	"Coroa com insignia", // Crown_Crest
+	"Coroa da familia Salazar", // Crown_Heart_Crest
 	"Rifle Ammo (Infrared)", // Item_A0 <-- is this even used by the game?
 	"Emerald", // Spinel_02
-	"Pedestal (Bottle Caps)",
-	"Gallery Key", // Key_To_Salon
-	"Emblem (Right half)", // Crest_Right
-	"Emblem (Left half)", // Crest_Left
-	"Hexagonal Emblem", // Crest_Full
-	"Castle Gate Key", // Key_To_201
-	"Mixed Herbs (R+Y)", // Herb_R_Y
-	"Treasure Map (Village)", // Treasure_Map
+	"Pedestal (tampinhas)",
+	"Chave da galeria", // Key_To_Salon
+	"Emblema (metade direita)", // Crest_Right
+	"Emblema (metade esquerda)", // Crest_Left
+	"Emblema hexagonal", // Crest_Full
+	"Chave do portao do castelo", // Key_To_201
+	"Ervas misturadas (R+A)", // Herb_R_Y
+	"Mapa do tesouro (vila)", // Treasure_Map
 	"Scope (Mine Thrower)", // Scope_Mine
 	"Mine_SC",
-	"Playing Manual 1", // File_01
-	"Info on Ashley", // File_02
-	"Playing Manual 2", // File_03
-	"Alert Order", // File_04
-	"About the Blue Medallions", // File_05
-	"Chief's Note", // File_06
-	"Closure of the Church", // File_07
-	"Anonymous Letter", // File_08
-	"Playing Manual 3", // File_09
-	"Sera and the 3rd Party", // File_10
-	"Two Routes", // File_11
-	"Village's Last Defense", // File_12
-	"Butterfly Lamp", // Lantern
-	"Green Eye", // Lantern_Stone_G
-	"Red Eye", // Lantern_Stone_R
-	"Blue Eye", // Lantern_Stone_Y
-	"Butterfly Lamp w/ (G)", // Lantern_G
-	"Butterfly Lamp w/ (R)", // Lantern_R
-	"Butterfly Lamp w/ (B)", // Lantern_Y
-	"Butterfly Lamp w/ (G, R)", // Lantern_G_R
-	"Butterfly Lamp w/ (G, B)", // Lantern_G_Y
-	"Butterfly Lamp w/ (R, B)", // Lantern_R_Y
-	"Butterfly Lamp w/ (R, G, B)", // Lantern_G_R_Y
-	"Prison Key", // Dungeon_Key
-	"Platinum Sword", // Silver_Sword
+	"Manual de jogo 1", // File_01
+	"Informacoes sobre Ashley", // File_02
+	"Manual de jogo 2", // File_03
+	"Ordem de alerta", // File_04
+	"Sobre os medalhoes azuis", // File_05
+	"Nota do chefe", // File_06
+	"Fechamento da igreja", // File_07
+	"Carta anonima", // File_08
+	"Manual de jogo 3", // File_09
+	"Sera e o terceiro grupo", // File_10
+	"Duas rotas", // File_11
+	"Ultima defesa da vila", // File_12
+	"Lampada borboleta", // Lantern
+	"Olho verde", // Lantern_Stone_G
+	"Olho vermelho", // Lantern_Stone_R
+	"Olho azul", // Lantern_Stone_Y
+	"Lampada borboleta com (V)", // Lantern_G
+	"Lampada borboleta com (R)", // Lantern_R
+	"Lampada borboleta com (A)", // Lantern_Y
+	"Lampada borboleta com (V, R)", // Lantern_G_R
+	"Lampada borboleta com (V, A)", // Lantern_G_Y
+	"Lampada borboleta com (R, A)", // Lantern_R_Y
+	"Lampada borboleta com (R, V, A)", // Lantern_G_R_Y
+	"Chave da prisao", // Dungeon_Key
+	"Espada de platina", // Silver_Sword
 	"Infrared Scope", // Scope_Thermo
-	"Elegant Mask", // Mask
-	"Green Gem", // Mask_Stone_G
-	"Red Gem", // Mask_Stone_R
-	"Purple Gem", // Mask_Stone_Y
-	"Elegant Mask w/ (G)", // Mask_G
-	"Elegant Mask w/ (R)", // Mask_R
-	"Elegant Mask w/ (P)", // Mask_Y
-	"Elegant Mask w/ (G, R)", // Mask_G_R
-	"Elegant Mask w/ (G, P)", // Mask_G_Y
-	"Elegant Mask w/ (R, P)", // Mask_R_Y
-	"Elegant Mask w/ (R, G, P)", // Mask_G_R_Y
-	"Golden Lynx", // Cat_Statue
-	"Green Stone of Judgement", // Cat_Stone_G
-	"Red Stone of Faith", // Cat_Stone_R
-	"Blue Stone of Treason", // Cat_Stone_Y
-	"Golden Lynx w/ (G)", // Cat_Statue_G
-	"Golden Lynx w/ (R)", // Cat_Statue_R
-	"Golden Lynx w/ (B)", // Cat_Statue_Y
-	"Golden Lynx w/ (G, R)", // Cat_Statue_G_R
-	"Golden Lynx w/ (G, B)", // Cat_Statue_G_Y
-	"Golden Lynx w/ (R, B)", // Cat_Statue_R_Y
-	"Golden Lynx w/ (R, G, B)", // Cat_Statue_G_R_Y
+	"Mascara elegante", // Mask
+	"Joia verde", // Mask_Stone_G
+	"Joia vermelha", // Mask_Stone_R
+	"Joia roxa", // Mask_Stone_Y
+	"Mascara elegante com (V)", // Mask_G
+	"Mascara elegante com (R)", // Mask_R
+	"Mascara elegante com (Roxa)", // Mask_Y
+	"Mascara elegante com (V, R)", // Mask_G_R
+	"Mascara elegante com (V, Roxa)", // Mask_G_Y
+	"Mascara elegante com (R, Roxa)", // Mask_R_Y
+	"Mascara elegante com (R, V, Roxa)", // Mask_G_R_Y
+	"Lince dourado", // Cat_Statue
+	"Pedra verde do julgamento", // Cat_Stone_G
+	"Pedra vermelha da fe", // Cat_Stone_R
+	"Pedra azul da traicao", // Cat_Stone_Y
+	"Lince dourado com (V)", // Cat_Statue_G
+	"Lince dourado com (R)", // Cat_Statue_R
+	"Lince dourado com (A)", // Cat_Statue_Y
+	"Lince dourado com (V, R)", // Cat_Statue_G_R
+	"Lince dourado com (V, A)", // Cat_Statue_G_Y
+	"Lince dourado com (R, A)", // Cat_Statue_R_Y
+	"Lince dourado com (R, V, A)", // Cat_Statue_G_R_Y
 	"Leon w/ rocket launcher", // Bottle_Cap_01
 	"Leon w/ shotgun", // Bottle_Cap_02
 	"Leon w/ handgun", // Bottle_Cap_03
@@ -1485,31 +1485,31 @@ const char* EItemId_Names[] = {
 	"Don Esteban", // Bottle_Cap_08
 	"Don Manuel", // Bottle_Cap_09
 	"Dr. Salvador", // Bottle_Cap_10
-	"Merchant", // Bottle_Cap_11
-	"Zealot w/ scythe", // Bottle_Cap_12
-	"Zealot w/ shield", // Bottle_Cap_13
-	"Zealot w/ bowgun", // Bottle_Cap_14
-	"Leader Zealot", // Bottle_Cap_15
-	"Soldier w/ dynamite", // Bottle_Cap_16
-	"Soldier w/ stun-rod", // Bottle_Cap_17
-	"Soldier w/ Hammer", // Bottle_Cap_18
+	"Mercador", // Bottle_Cap_11
+	"Zelote com foice", // Bottle_Cap_12
+	"Zelote com escudo", // Bottle_Cap_13
+	"Zelote com Bowgun", // Bottle_Cap_14
+	"Lider zelote", // Bottle_Cap_15
+	"Soldado com dinamite", // Bottle_Cap_16
+	"Soldado com bastao eletrico", // Bottle_Cap_17
+	"Soldado com martelo", // Bottle_Cap_18
 	"Isabel", // Bottle_Cap_19
 	"Maria", // Bottle_Cap_20
 	"Ada Wong", // Bottle_Cap_21
 	"Bella Sisters", // Bottle_Cap_22
 	"Don Pedro", // Bottle_Cap_23
 	"J.J", // Bottle_Cap_24
-	"Letter from Ada", // File_22
-	"Luis' Memo 3", // File_23
-	"Paper Airplane", // File_24
-	"Our Plan", // File_25
-	"Luis' Memo 4", // File_26
-	"Krauser's Note", // File_27
-	"Luis' Memo 5", // File_28
-	"Our Mission", // File_29
+	"Carta da Ada", // File_22
+	"Memorando do Luis 3", // File_23
+	"Aviao de papel", // File_24
+	"Nosso plano", // File_25
+	"Memorando do Luis 4", // File_26
+	"Nota do Krauser", // File_27
+	"Memorando do Luis 5", // File_28
+	"Nossa missao", // File_29
 	"File_30",
 	"File_31",
-	"Tactical Vest",
+	"Colete tatico",
 	"aaa", // Gets added to key items, freezes the game when you examine it?
 	"Punisher_KeyItem", // Same
 	"Handgun_KeyItem", // Same
@@ -1517,17 +1517,17 @@ const char* EItemId_Names[] = {
 	"MineThrower_KeyItem", // Same
 	"Handcannon_KeyItem", // Same
 	"MineThrowerwScope_KeyItem", // Same
-	"Mission Directives 1 (Ada)",
-	"Mission Directives 2 (Ada)",
-	"Mission Directives 3 (Ada)",
-	"Mission Directives 4 (Ada)",
-	"Mission Directives 5 (Ada)",
-	"Mission 1 Treasure Map (Ada)",
-	"Mission 2 Treasure Map (Ada)",
-	"Mission 3 Treasure Map (Ada)",
-	"Mission 4 Treasure Map (Ada)",
-	"Mission 5 Treasure Map (Ada)",
-	"Any"
+	"Diretivas da missao 1 (Ada)",
+	"Diretivas da missao 2 (Ada)",
+	"Diretivas da missao 3 (Ada)",
+	"Diretivas da missao 4 (Ada)",
+	"Diretivas da missao 5 (Ada)",
+	"Mapa do tesouro da missao 1 (Ada)",
+	"Mapa do tesouro da missao 2 (Ada)",
+	"Mapa do tesouro da missao 3 (Ada)",
+	"Mapa do tesouro da missao 4 (Ada)",
+	"Mapa do tesouro da missao 5 (Ada)",
+	"Qualquer"
 };
 
 // List of weapons that have upgrades above their normal limit

@@ -29,3 +29,7 @@ ipch/
 
 # Generated on compilation
 dllmain/gitparams.h
+
+# Local archives / accidental extracted files
+*.rar
+dllmain/item.h

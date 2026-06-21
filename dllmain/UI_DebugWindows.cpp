@@ -11,16 +11,16 @@ void UI_Window::UpdateWindowTitle()
 	if (re4t::cfg->sTrainerFocusUIKeyCombo.empty())
 		windowTitle = origWindowTitle;
 	else
-		windowTitle = origWindowTitle + " - " + re4t::cfg->sTrainerFocusUIKeyCombo + " to Focus/Unfocus";
+		windowTitle = origWindowTitle + " - " + re4t::cfg->sTrainerFocusUIKeyCombo + " para focar/desfocar";
 }
 
 std::string UI_EmManager::EmDisplayString(cEm& em, bool showEmPointers)
 {
 	char tmpBuf[256];
 	if (showEmPointers)
-		sprintf(tmpBuf, "#%d:0x%x %s (type %x) flags %x", em.guid_F8, (uint32_t)&em, cEmMgr::EmIdToName(em.id_100).c_str(), int(em.type_101), int(em.be_flag_4));
+		sprintf(tmpBuf, "#%d:0x%x %s (tipo %x) flags %x", em.guid_F8, (uint32_t)&em, cEmMgr::EmIdToName(em.id_100).c_str(), int(em.type_101), int(em.be_flag_4));
 	else
-		sprintf(tmpBuf, "#%d %s (type %x) flags %x", em.guid_F8, cEmMgr::EmIdToName(em.id_100).c_str(), int(em.type_101), int(em.be_flag_4));
+		sprintf(tmpBuf, "#%d %s (tipo %x) flags %x", em.guid_F8, cEmMgr::EmIdToName(em.id_100).c_str(), int(em.type_101), int(em.be_flag_4));
 
 	return tmpBuf;
 }
@@ -55,14 +55,14 @@ bool UI_EmManager::Render(bool WindowMode)
 		ImGui::Begin(windowTitle.c_str(), &retVal, window_flags);
 
 		// Options menu
-		if (ImGui::BeginPopup("Options"))
+		if (ImGui::BeginPopup("Opcoes"))
 		{
-			ImGui::Checkbox("Hide title bar", &hideTitleBar);
-			ImGui::Checkbox("Hide scrollbar", &hideScrollBar);
-			ImGui::Checkbox("Hide background", &hideBackground);
+			ImGui::Checkbox("Ocultar barra de titulo", &hideTitleBar);
+			ImGui::Checkbox("Ocultar barra de rolagem", &hideScrollBar);
+			ImGui::Checkbox("Ocultar fundo", &hideBackground);
 
 			ImGui::Spacing();
-			ImGui::Text("Background opacity:");
+			ImGui::Text("Opacidade do fundo:");
 			ImGui::SetNextItemWidth(100.0f * esHook._cur_monitor_dpi);
 			ImGui::SliderFloat("##bgopacity", &backgroundOpacity, 0.0f, 1.0f, "%.3f", ImGuiSliderFlags_AlwaysClamp);
 
@@ -70,24 +70,24 @@ bool UI_EmManager::Render(bool WindowMode)
 		}
 
 		// Options button
-		if (ImGui::Button("Options"))
-			ImGui::OpenPopup("Options");
+		if (ImGui::Button("Opcoes"))
+			ImGui::OpenPopup("Opcoes");
 	}
 
 	{
 		auto& emMgr = *EmMgrPtr();
 		// cEm list
 		{
-			ImGui::Text("Em Count: %d | Max: %d", emMgr.count_valid(), emMgr.count());
+			ImGui::Text("Contagem de Ems: %d | Max: %d", emMgr.count_valid(), emMgr.count());
 			ImGui::SameLine();
 
 			if (WindowMode)
-				ImGui::Checkbox("Show addresses", &showEmPointers);
+				ImGui::Checkbox("Mostrar enderecos", &showEmPointers);
 			else
 			{
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Open new Em Manager window").x - 25, 0));
+				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Abrir nova janela do Gerenciador de Ems").x - 25, 0));
 				ImGui::SameLine();
-				if (ImGui::Button("Open new Em Manager window"))
+				if (ImGui::Button("Abrir nova janela do Gerenciador de Ems"))
 					UI_NewEmManager();
 			}
 
@@ -109,9 +109,9 @@ bool UI_EmManager::Render(bool WindowMode)
 			}
 			else
 			{
-				ImGui::Checkbox("Only active", &onlyShowValidEms); ImGui::SameLine();
-				ImGui::Checkbox("Only ESL-spawned", &onlyShowESLSpawned); ImGui::SameLine();
-				ImGui::Checkbox("Show addresses", &showEmPointers);
+				ImGui::Checkbox("Somente ativos", &onlyShowValidEms); ImGui::SameLine();
+				ImGui::Checkbox("Somente gerados por ESL", &onlyShowESLSpawned); ImGui::SameLine();
+				ImGui::Checkbox("Mostrar enderecos", &showEmPointers);
 			}
 
 			if (WindowMode)
@@ -148,8 +148,8 @@ bool UI_EmManager::Render(bool WindowMode)
 
 			if (WindowMode)
 			{
-				ImGui::Checkbox("Only active", &onlyShowValidEms); ImGui::SameLine();
-				ImGui::Checkbox("Only ESL-spawned", &onlyShowESLSpawned);
+				ImGui::Checkbox("Somente ativos", &onlyShowValidEms); ImGui::SameLine();
+				ImGui::Checkbox("Somente gerados por ESL", &onlyShowESLSpawned);
 			}
 		}
 
@@ -164,12 +164,12 @@ bool UI_EmManager::Render(bool WindowMode)
 					ImGui::Dummy(ImVec2(10, 5 * esHook._cur_monitor_dpi));
 
 					if (showEmPointers)
-						ImGui::Text("#%d:0x%x %s (type %x)", em->guid_F8, em, cEmMgr::EmIdToName(em->id_100).c_str(), int(em->type_101));
+						ImGui::Text("#%d:0x%x %s (tipo %x)", em->guid_F8, em, cEmMgr::EmIdToName(em->id_100).c_str(), int(em->type_101));
 					else
-						ImGui::Text("#%d %s (type %x)", em->guid_F8, cEmMgr::EmIdToName(em->id_100).c_str(), int(em->type_101));
+						ImGui::Text("#%d %s (tipo %x)", em->guid_F8, cEmMgr::EmIdToName(em->id_100).c_str(), int(em->type_101));
 
 					static Vec copyPosition = Vec();
-					if (ImGui::Button("Copy position"))
+					if (ImGui::Button("Copiar posicao"))
 						copyPosition = em->pos_94;
 
 					ImGui::SameLine();
@@ -179,7 +179,7 @@ bool UI_EmManager::Render(bool WindowMode)
 						em->atari_2B4.m_flag_1A = AtariFlagBackup;
 						AtariFlagBackupSet = false;
 					}
-					if (ImGui::Button("Paste position"))
+					if (ImGui::Button("Colar posicao"))
 					{
 						em->pos_94 = copyPosition;
 						em->pos_old_110 = copyPosition;
@@ -199,7 +199,7 @@ bool UI_EmManager::Render(bool WindowMode)
 					cPlayer* ashley = AshleyPtr();
 					if (em != player)
 					{
-						if (ImGui::Button("Teleport player"))
+						if (ImGui::Button("Teleportar jogador"))
 						{
 							player->pos_94 = em->pos_94;
 							player->pos_old_110 = em->pos_94;
@@ -215,7 +215,7 @@ bool UI_EmManager::Render(bool WindowMode)
 						}
 						ImGui::SameLine();
 
-						if (ImGui::Button("Move to player"))
+						if (ImGui::Button("Mover ate o jogador"))
 						{
 							em->pos_94 = player->pos_94;
 							em->pos_old_110 = player->pos_old_110;
@@ -269,14 +269,14 @@ bool UI_EmManager::Render(bool WindowMode)
 						}
 						ImGui::PopItemWidth();
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Position").x - 10.0f);
-						if (ImGui::InputFloat3("Position", (float*)&em->pos_94, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Posicao").x - 10.0f);
+						if (ImGui::InputFloat3("Posicao", (float*)&em->pos_94, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
 							em->matUpdate();
 
-						if (ImGui::InputFloat3("Rotation", (float*)&em->ang_A0, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
+						if (ImGui::InputFloat3("Rotacao", (float*)&em->ang_A0, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
 							em->matUpdate();
 
-						if (ImGui::InputFloat3("Scale", (float*)&em->scale_AC, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
+						if (ImGui::InputFloat3("Escala", (float*)&em->scale_AC, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
 						{
 							if (IsGanado(em->id_100))
 							{
@@ -289,8 +289,8 @@ bool UI_EmManager::Render(bool WindowMode)
 						}
 						ImGui::PopItemWidth();
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Motion Speed").x - 10.0f);
-						ImGui::InputFloat("Motion Speed", &em->Motion_1D8.Seq_speed_C0, 0.1f);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Velocidade da animacao").x - 10.0f);
+						ImGui::InputFloat("Velocidade da animacao", &em->Motion_1D8.Seq_speed_C0, 0.1f);
 						
 						int hpCur = em->hp_324;
 						if (em == player)
@@ -298,7 +298,7 @@ bool UI_EmManager::Render(bool WindowMode)
 						else if (em == ashley)
 							hpCur = pG->subHpCur_4FB8;
 
-						if (ImGui::InputInt("HpCur", &hpCur, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
+						if (ImGui::InputInt("HP atual", &hpCur, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
 						{
 							em->hp_324 = hpCur;
 							if (em == player)
@@ -312,7 +312,7 @@ bool UI_EmManager::Render(bool WindowMode)
 							hpMax = pG->playerHpMax_4FB6;
 						else if (em == ashley)
 							hpMax = pG->subHpMax_4FBA;
-						if (ImGui::InputInt("HpMax", &hpMax, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
+						if (ImGui::InputInt("HP maximo", &hpMax, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
 						{
 							em->hp_max_326 = hpMax;
 							if (em == player)
@@ -323,8 +323,8 @@ bool UI_EmManager::Render(bool WindowMode)
 
 						ImGui::PopItemWidth();
 
-						ImGui::Text("Routine: %02X %02X %02X %02X", em->r_no_0_FC, em->r_no_1_FD, em->r_no_2_FE, em->r_no_3_FF);
-						ImGui::Text("Parts count: %d", em->PartCount());
+						ImGui::Text("Rotina: %02X %02X %02X %02X", em->r_no_0_FC, em->r_no_1_FD, em->r_no_2_FE, em->r_no_3_FF);
+						ImGui::Text("Qtd. de partes: %d", em->PartCount());
 						if (em->emListIndex_3A0 != 255)
 							ImGui::Text("ESL: %s (%s) @ #%d (offset 0x%x)", GetEmListEnumName(pG->curEmListNumber_4FB3), GetEmListName(pG->curEmListNumber_4FB3), int(em->emListIndex_3A0), int(em->emListIndex_3A0) * sizeof(EM_LIST));
 
@@ -336,14 +336,14 @@ bool UI_EmManager::Render(bool WindowMode)
 						{
 							ImGui::TableNextColumn();
 
-							ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Position").x - 10.0f);
-							if (ImGui::InputFloat3("Position", (float*)&em->pos_94, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
+							ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Posicao").x - 10.0f);
+							if (ImGui::InputFloat3("Posicao", (float*)&em->pos_94, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
 								em->matUpdate();
 
-							if (ImGui::InputFloat3("Rotation", (float*)&em->ang_A0, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
+							if (ImGui::InputFloat3("Rotacao", (float*)&em->ang_A0, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
 								em->matUpdate();
 
-							if (ImGui::InputFloat3("Scale", (float*)&em->scale_AC, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
+							if (ImGui::InputFloat3("Escala", (float*)&em->scale_AC, "%.3f", ImGuiInputTextFlags_EnterReturnsTrue))
 							{
 								if (IsGanado(em->id_100))
 								{
@@ -356,8 +356,8 @@ bool UI_EmManager::Render(bool WindowMode)
 							}
 							ImGui::PopItemWidth();
 
-							ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Motion Speed").x - 10.0f);
-							ImGui::InputFloat("Motion Speed", &em->Motion_1D8.Seq_speed_C0, 0.1f);
+							ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Velocidade da animacao").x - 10.0f);
+							ImGui::InputFloat("Velocidade da animacao", &em->Motion_1D8.Seq_speed_C0, 0.1f);
 
 							int hpCur = em->hp_324;
 							if (em == player)
@@ -365,7 +365,7 @@ bool UI_EmManager::Render(bool WindowMode)
 							else if (em == ashley)
 								hpCur = pG->subHpCur_4FB8;
 
-							if (ImGui::InputInt("HpCur", &hpCur, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
+							if (ImGui::InputInt("HP atual", &hpCur, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
 							{
 								em->hp_324 = hpCur;
 								if (em == player)
@@ -379,7 +379,7 @@ bool UI_EmManager::Render(bool WindowMode)
 								hpMax = pG->playerHpMax_4FB6;
 							else if (em == ashley)
 								hpMax = pG->subHpMax_4FBA;
-							if (ImGui::InputInt("HpMax", &hpMax, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
+							if (ImGui::InputInt("HP maximo", &hpMax, 1, 100, ImGuiInputTextFlags_EnterReturnsTrue))
 							{
 								em->hp_max_326 = hpMax;
 								if (em == player)
@@ -390,8 +390,8 @@ bool UI_EmManager::Render(bool WindowMode)
 
 							ImGui::PopItemWidth();
 
-							ImGui::Text("Routine: %02X %02X %02X %02X", em->r_no_0_FC, em->r_no_1_FD, em->r_no_2_FE, em->r_no_3_FF);
-							ImGui::Text("Parts count: %d", em->PartCount());
+							ImGui::Text("Rotina: %02X %02X %02X %02X", em->r_no_0_FC, em->r_no_1_FD, em->r_no_2_FE, em->r_no_3_FF);
+							ImGui::Text("Qtd. de partes: %d", em->PartCount());
 							if (em->emListIndex_3A0 != 255)
 								ImGui::Text("ESL: %s (%s) @ #%d (offset 0x%x)", GetEmListEnumName(pG->curEmListNumber_4FB3), GetEmListName(pG->curEmListNumber_4FB3), int(em->emListIndex_3A0), int(em->emListIndex_3A0) * sizeof(EM_LIST));
 
@@ -464,16 +464,16 @@ bool UI_EmManager::Render(bool WindowMode)
 					ImGui::Separator();
 					ImGui::Dummy(ImVec2(10, 5 * esHook._cur_monitor_dpi));
 
-					ImGui::Text("Modification:");
+					ImGui::Text("Modificacao:");
 
 					if (WindowMode)
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("PositionChange").x - 10.0f);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Alterar posicao").x - 10.0f);
 					else
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("PositionChange").x - 200.0f);
+						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Alterar posicao").x - 200.0f);
 
-					ImGui::InputFloat3("PositionChange", addPosition, "%.3f");
+					ImGui::InputFloat3("Alterar posicao", addPosition, "%.3f");
 					ImGui::PopItemWidth();
-					if (ImGui::Button("Apply"))
+					if (ImGui::Button("Aplicar"))
 					{
 						em->pos_94.x += addPosition[0];
 						em->pos_94.y += addPosition[1];
@@ -990,13 +990,13 @@ bool UI_Globals::Render(bool WindowMode)
 	ImGui::Begin(windowTitle.c_str(), &retVal, window_flags);
 	{
 		// Options menu
-		if (ImGui::BeginPopup("Options"))
+		if (ImGui::BeginPopup("Opcoes"))
 		{
-			ImGui::Checkbox("Hide title bar", &hideTitleBar);
-			ImGui::Checkbox("Hide background", &hideBackground);
+			ImGui::Checkbox("Ocultar barra de titulo", &hideTitleBar);
+			ImGui::Checkbox("Ocultar fundo", &hideBackground);
 
 			ImGui::Spacing();
-			ImGui::Text("Background opacity:");
+			ImGui::Text("Opacidade do fundo:");
 			ImGui::SetNextItemWidth(100.0f * esHook._cur_monitor_dpi);
 			ImGui::SliderFloat("##bgopacity", &backgroundOpacity, 0.0f, 1.0f, "%.3f", ImGuiSliderFlags_AlwaysClamp);
 
@@ -1004,35 +1004,35 @@ bool UI_Globals::Render(bool WindowMode)
 		}
 
 		// Options button
-		if (ImGui::Button("Options"))
-			ImGui::OpenPopup("Options");
+		if (ImGui::Button("Opcoes"))
+			ImGui::OpenPopup("Opcoes");
 
 		auto& emMgr = *EmMgrPtr();
 		GLOBAL_WK* globals = GlobalPtr();
 		TITLE_WORK* titleWork = TitleWorkPtr();
 		if (titleWork)
 		{
-			ImGui::Text("Menu Routine: %d-%d-%d-%d-%d", int(titleWork->Rno0_0), int(titleWork->Rno1_1), int(titleWork->Rno2_2), int(titleWork->Rno3_3), int(titleWork->titleStart_Rno_8));
+			ImGui::Text("Rotina do menu: %d-%d-%d-%d-%d", int(titleWork->Rno0_0), int(titleWork->Rno1_1), int(titleWork->Rno2_2), int(titleWork->Rno3_3), int(titleWork->titleStart_Rno_8));
 			const char* menuRoutine0Names[] = {"Init", "Wait", "Nintendo", "Warning", "Logo", "Main", "Sub", "Exit", "Ada" };
 			if(titleWork->Rno0_0 >= int(TITLE_WORK::Routine0::Init) && titleWork->Rno0_0 <= int(TITLE_WORK::Routine0::Ada))
-				ImGui::Text("Menu Routine0: %s", menuRoutine0Names[titleWork->Rno0_0]);
+				ImGui::Text("Rotina0 do menu: %s", menuRoutine0Names[titleWork->Rno0_0]);
 
 			ImGui::Separator();
 		}
 
 		// fGPUUsagePtr is almost always 100% or higher, not sure if it's actually valid...
-		ImGui::Text("Engine load (CPU / GPU): %.0f%% / %.0f%%", *fCPUUsagePtr * 100.f, *fGPUUsagePtr * 100.f);
+		ImGui::Text("Carga da engine (CPU / GPU): %.0f%% / %.0f%%", *fCPUUsagePtr * 100.f, *fGPUUsagePtr * 100.f);
 
-		ImGui::Text("Area: R%03x", int(globals->curRoomId_4FAC & 0xFFF));
+		ImGui::Text("Área: R%03x", int(globals->curRoomId_4FAC & 0xFFF));
 		
-		ImGui::Text("Routine: %d-%d-%d-%d", int(globals->Rno0_20), int(globals->Rno1_21), int(globals->Rno2_22), int(globals->Rno3_23));
+		ImGui::Text("Rotina: %d-%d-%d-%d", int(globals->Rno0_20), int(globals->Rno1_21), int(globals->Rno2_22), int(globals->Rno3_23));
 		
 		// TODO: make this a GLOBAL_WK::Routine0Name() func?
 		const char* routine0Names[] = { "Init", "StageInit", "RoomInit", "MainLoop", "Doordemo", "Ending", "Option" };
 		if (globals->Rno0_20 >= int(GLOBAL_WK::Routine0::Init) && globals->Rno0_20 <= int(GLOBAL_WK::Routine0::Option))
-			ImGui::Text("Routine0: %s", routine0Names[globals->Rno0_20]);
+			ImGui::Text("Rotina0: %s", routine0Names[globals->Rno0_20]);
 
-		ImGui::Text("Camera Position:");
+		ImGui::Text("Posicao da camera:");
 		float* camX = &CamCtrl->m_QuasiFPS_278.m_pl_mat_178[0][3];
 		float* camY = &CamCtrl->m_QuasiFPS_278.m_pl_mat_178[1][3];
 		float* camZ = &CamCtrl->m_QuasiFPS_278.m_pl_mat_178[2][3];
@@ -1050,73 +1050,73 @@ bool UI_Globals::Render(bool WindowMode)
 
 		cPlayer* player = PlayerPtr();
 		if (!player)
-			ImGui::Text("Player Em: N/A");
+			ImGui::Text("Em do jogador: N/A");
 		else
 		{
 			int playerIdx = emMgr.indexOf(player);
-			ImGui::Text("Player Em: #%d (%p)", playerIdx, player);
+			ImGui::Text("Em do jogador: #%d (%p)", playerIdx, player);
 			if (playerIdx >= 0)
 			{
 				ImGui::SameLine();
-				if (ImGui::Button("View##viewpl"))
+				if (ImGui::Button("Ver##viewpl"))
 					UI_NewEmManager(playerIdx);
-				ImGui::Text("└ Player HP: %d", globals->playerHpCur_4FB4);
+				ImGui::Text("└ HP do jogador: %d", globals->playerHpCur_4FB4);
 			}
 		}
 
 		cPlayer* ashley = AshleyPtr();
 		if (!ashley)
-			ImGui::Text("Ashley Em: N/A");
+			ImGui::Text("Em da Ashley: N/A");
 		else
 		{
 			int ashleyIdx = emMgr.indexOf(ashley);
-			ImGui::Text("Ashley Em: #%d (%p)", ashleyIdx, ashley);
+			ImGui::Text("Em da Ashley: #%d (%p)", ashleyIdx, ashley);
 			if (ashleyIdx >= 0)
 			{
 				ImGui::SameLine();
-				if (ImGui::Button("View##viewsub"))
+				if (ImGui::Button("Ver##viewsub"))
 					UI_NewEmManager(ashleyIdx);
-				ImGui::Text("└ Ashley HP: %d", globals->subHpCur_4FB8);
+				ImGui::Text("└ HP da Ashley: %d", globals->subHpCur_4FB8);
 			}
 		}
 
 		ImGui::Separator();
 
-		ImGui::Text("Chapter: %d", globals->chapter_4F9A);
+		ImGui::Text("Capitulo: %d", globals->chapter_4F9A);
 
 		static std::string diff;
 		switch (globals->gameDifficulty_847C) {
 		case GameDifficulty::VeryEasy:
-			diff = "Very Easy";
+			diff = "Muito Facil";
 			break;
 		case GameDifficulty::Easy:
-			diff = "Easy";
+			diff = "Facil";
 			break;
 		case GameDifficulty::Medium:
 			diff = "Normal";
 			break;
 		case GameDifficulty::Pro:
-			diff = "Professional";
+			diff = "Profissional";
 			break;
 		default:
-			diff = "unk";
+			diff = "desconhecida";
 			break;
 		}
 
-		ImGui::Text("Game difficulty: %s", diff.c_str());
+		ImGui::Text("Dificuldade do jogo: %s", diff.c_str());
 
-		ImGui::Text("DynamicDifficulty Level: %d", globals->dynamicDifficultyLevel_4F98);
+		ImGui::Text("Nivel da dificuldade dinamica: %d", globals->dynamicDifficultyLevel_4F98);
 
-		ImGui::Text("DynamicDifficulty Points: %d", globals->dynamicDifficultyPoints_4F94);
+		ImGui::Text("Pontos da dificuldade dinamica: %d", globals->dynamicDifficultyPoints_4F94);
 
 		ImGui::Text("Pesetas: %d", globals->goldAmount_4FA8);
 
-		ImGui::Text("Kills: %d", globals->g_kill_cnt_8468);
+		ImGui::Text("Mortes: %d", globals->g_kill_cnt_8468);
 
-		ImGui::Text("Play time: %d:%02d:%02d", iCurPlayTime[0], iCurPlayTime[1], iCurPlayTime[2]);
+		ImGui::Text("Tempo de jogo: %d:%02d:%02d", iCurPlayTime[0], iCurPlayTime[1], iCurPlayTime[2]);
 
 		if (ItemMgr->m_pWep_C)
-			ImGui::Text("Weapon ID: %d", ItemMgr->m_pWep_C->id_0);
+			ImGui::Text("ID da arma: %d", ItemMgr->m_pWep_C->id_0);
 
 		if (ItemPiecePtr())
 		{
@@ -1125,7 +1125,7 @@ bool UI_Globals::Render(bool WindowMode)
 				ImGui::Text("itemPiece pItem.id: %d", ItemPiecePtr()->pItem_24->id_0);
 		}
 
-		ImGui::Text("Cur bound weapon IDs: %d %d %d %d %d", 
+		ImGui::Text("IDs de armas vinculadas: %d %d %d %d %d",
 			re4t::cfg->iWeaponHotkeyWepIds[0], re4t::cfg->iWeaponHotkeyWepIds[1], re4t::cfg->iWeaponHotkeyWepIds[2], re4t::cfg->iWeaponHotkeyWepIds[3], re4t::cfg->iWeaponHotkeyWepIds[4]);
 
 		ImGui::End();
@@ -1220,13 +1220,13 @@ bool UI_AreaJump::Render(bool WindowMode)
 		ImGui::Begin(windowTitle.c_str(), &retVal, window_flags);
 
 		// Options menu
-		if (ImGui::BeginPopup("Options"))
+		if (ImGui::BeginPopup("Opcoes"))
 		{
-			ImGui::Checkbox("Hide title bar", &hideTitleBar);
-			ImGui::Checkbox("Hide background", &hideBackground);
+			ImGui::Checkbox("Ocultar barra de titulo", &hideTitleBar);
+			ImGui::Checkbox("Ocultar fundo", &hideBackground);
 
 			ImGui::Spacing();
-			ImGui::Text("Background opacity:");
+			ImGui::Text("Opacidade do fundo:");
 			ImGui::SetNextItemWidth(100.0f * esHook._cur_monitor_dpi);
 			ImGui::SliderFloat("##bgopacity", &backgroundOpacity, 0.0f, 1.0f, "%.3f", ImGuiSliderFlags_AlwaysClamp);
 
@@ -1234,15 +1234,15 @@ bool UI_AreaJump::Render(bool WindowMode)
 		}
 
 		// Options button
-		if (ImGui::Button("Options"))
-			ImGui::OpenPopup("Options");
+		if (ImGui::Button("Opcoes"))
+			ImGui::OpenPopup("Opcoes");
 	}
 
 	{
 		cRoomJmp_data* roomJmpData = cRoomJmp_data::get();
 
-		ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Stage").x - 10.0f);
-		if (ImGui::InputInt("Stage", &curStage))
+		ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Area").x - 10.0f);
+		if (ImGui::InputInt("Area", &curStage))
 		{
 			if (curStage < 0)
 				curStage = AREAJUMP_MAX_STAGE;
@@ -1258,9 +1258,9 @@ bool UI_AreaJump::Render(bool WindowMode)
 			curStage = 1;
 		else
 		{
-			ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Room").x - 10.0f);
+			ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Sala").x - 10.0f);
 			std::string curRoomStr = RoomDisplayString(curStage, curRoomIdx);
-			if (ImGui::BeginCombo("Room", curRoomStr.c_str(), ImGuiComboFlags_HeightLarge))
+			if (ImGui::BeginCombo("Sala", curRoomStr.c_str(), ImGuiComboFlags_HeightLarge))
 			{
 				for (int i = 0; i < stage->nData_0; i++)
 				{
@@ -1296,13 +1296,13 @@ bool UI_AreaJump::Render(bool WindowMode)
 
 				ImGui::BeginDisabled(true);
 				if (hasPerson1)
-					ImGui::Text("Scenario: %s", person1);
+					ImGui::Text("Cenario: %s", person1);
 				if (hasPerson2)
 				{
 					if (hasPerson1)
 						ImGui::SameLine();
 
-					ImGui::Text("Program: %s", person2);
+					ImGui::Text("Programa: %s", person2);
 				}
 				ImGui::EndDisabled();
 
@@ -1311,13 +1311,13 @@ bool UI_AreaJump::Render(bool WindowMode)
 
 				//ImGui::InputText("Room", curRoomNo, 256); // some reason this breaks combo box?
 
-				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Position").x - 10.0f);
-				ImGui::InputFloat3("Position", (float*)&curRoomPosition);
-				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Rotation").x - 10.0f);
-				ImGui::InputFloat("Rotation", &curRoomRotation);
+				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Posicao").x - 10.0f);
+				ImGui::InputFloat3("Posicao", (float*)&curRoomPosition);
+				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Rotacao").x - 10.0f);
+				ImGui::InputFloat("Rotacao", &curRoomRotation);
 
 				ImGui::BeginDisabled(!bio4::CardCheckDone());
-				if (ImGui::Button("Jump!"))
+				if (ImGui::Button("Pular!"))
 				{
 					// Save users "last area jump stage/room" settings to INI
 					re4t::cfg->iTrainerLastAreaJumpStage = curStage;
@@ -1369,14 +1369,14 @@ bool UI_FilterTool::Render(bool WindowMode)
 		ImGui::Begin(windowTitle.c_str(), &retVal, window_flags);
 
 		// Options menu
-		if (ImGui::BeginPopup("Options"))
+		if (ImGui::BeginPopup("Opcoes"))
 		{
-			ImGui::Checkbox("Hide title bar", &hideTitleBar);
-			ImGui::Checkbox("Hide scrollbar", &hideScrollBar);
-			ImGui::Checkbox("Hide background", &hideBackground);
+			ImGui::Checkbox("Ocultar barra de titulo", &hideTitleBar);
+			ImGui::Checkbox("Ocultar barra de rolagem", &hideScrollBar);
+			ImGui::Checkbox("Ocultar fundo", &hideBackground);
 
 			ImGui::Spacing();
-			ImGui::Text("Background opacity:");
+			ImGui::Text("Opacidade do fundo:");
 			ImGui::SetNextItemWidth(100.0f * esHook._cur_monitor_dpi);
 			ImGui::SliderFloat("##bgopacity", &backgroundOpacity, 0.0f, 1.0f, "%.3f", ImGuiSliderFlags_AlwaysClamp);
 
@@ -1384,8 +1384,8 @@ bool UI_FilterTool::Render(bool WindowMode)
 		}
 
 		// Options button
-		if (ImGui::Button("Options"))
-			ImGui::OpenPopup("Options");
+		if (ImGui::Button("Opcoes"))
+			ImGui::OpenPopup("Opcoes");
 	}
 
 	{
@@ -1393,15 +1393,15 @@ bool UI_FilterTool::Render(bool WindowMode)
 
 		bool env_changed = false;
 
-		ImGui::Text("DoF / Filter01:");
+		ImGui::Text("DoF / Filtro01:");
 
-		ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("ContrastLevel").x - 10.0f);
+		ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize("Nivel de contraste").x - 10.0f);
 
-		if (ImGui::SliderInt("Distance", &LightEnv->FocusZ_28, 0, 65535))
+		if (ImGui::SliderInt("Distancia", &LightEnv->FocusZ_28, 0, 65535))
 			env_changed = true;
 
 		int alphaLvl = LightEnv->FocusLevel_2D;
-		if (ImGui::SliderInt("AlphaLvl", &alphaLvl, 0, 10))
+		if (ImGui::SliderInt("Nivel alpha", &alphaLvl, 0, 10))
 		{
 			env_changed = true;
 			LightEnv->FocusLevel_2D = uint8_t(alphaLvl);
@@ -1409,7 +1409,7 @@ bool UI_FilterTool::Render(bool WindowMode)
 
 		const char* DoFModeNames[] = { "NEAR", "FAR", "FollowPL NEAR", "FollowPL FAR" };
 		const char* curMode = DoFModeNames[LightEnv->FocusMode_2E];
-		if (ImGui::BeginCombo("Mode", curMode))
+		if (ImGui::BeginCombo("Modo", curMode))
 		{
 			for (int i = 0; i < 4; i++)
 			{
@@ -1426,14 +1426,14 @@ bool UI_FilterTool::Render(bool WindowMode)
 
 		ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-		ImGui::Text("Blur / Filter00:");
+		ImGui::Text("Blur / Filtro00:");
 
 		cFilter00Params* params = cFilter00Params::get();
 		cFilter00Params2* params2 = cFilter00Params2::get();
 
 		const char* BlurTypeNames[] = { "NORMAL", "SPREAD", "ADD", "SUBTRACT" };
 		const char* curType = BlurTypeNames[LightEnv->blur_type_F0];
-		if (ImGui::BeginCombo("Type", curType))
+		if (ImGui::BeginCombo("Tipo", curType))
 		{
 			for (int i = 0; i < 4; i++)
 			{
@@ -1449,45 +1449,45 @@ bool UI_FilterTool::Render(bool WindowMode)
 		}
 
 		int blurRate = LightEnv->blur_rate_2F;
-		if (ImGui::SliderInt("Rate", &blurRate, 0, 255))
+		if (ImGui::SliderInt("Taxa", &blurRate, 0, 255))
 		{
 			env_changed = true;
 			LightEnv->blur_rate_2F = uint8_t(blurRate);
 		}
 
 		int blurPower = LightEnv->blur_power_F1;
-		if (ImGui::SliderInt("Power", &blurPower, 0, 255))
+		if (ImGui::SliderInt("Forca", &blurPower, 0, 255))
 		{
 			env_changed = true;
 			LightEnv->blur_power_F1 = uint8_t(blurPower);
 		}
 
 		int contLevel = LightEnv->contrast_level_F5;
-		if (ImGui::SliderInt("ContrastLevel", &contLevel, 0, 255))
+		if (ImGui::SliderInt("Nivel de contraste", &contLevel, 0, 255))
 		{
 			env_changed = true;
 			LightEnv->contrast_level_F5 = uint8_t(contLevel);
 		}
 
 		int contPow = LightEnv->contrast_pow_F6;
-		if (ImGui::SliderInt("ContrastPow", &contPow, 0, 255))
+		if (ImGui::SliderInt("Forca do contraste", &contPow, 0, 255))
 		{
 			env_changed = true;
 			LightEnv->contrast_pow_F6 = uint8_t(contPow);
 		}
 
 		int contBias = LightEnv->contrast_bias_F7;
-		if (ImGui::SliderInt("ContrastBias", &contBias, 0, 255))
+		if (ImGui::SliderInt("Viés do contraste", &contBias, 0, 255))
 		{
 			env_changed = true;
 			LightEnv->contrast_bias_F7 = uint8_t(contBias);
 		}
 
 		int effRate = params->eff_blur_rate;
-		if (ImGui::SliderInt("EffBlurRate", &effRate, 0, 255))
+		if (ImGui::SliderInt("Taxa de blur do efeito", &effRate, 0, 255))
 			params->eff_blur_rate = uint8_t(effRate);
 
-		ImGui::SliderFloat("EffSpreadNum", &params->eff_spread_num, 0, 255);
+		ImGui::SliderFloat("Espalhamento do efeito", &params->eff_spread_num, 0, 255);
 
 		if (env_changed)
 			LightMgr->setEnv(LightEnv, LightMgr->m_Hokan_178);
